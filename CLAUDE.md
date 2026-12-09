@@ -1,0 +1,11 @@
+# SQUASHD project notes
+
+- Official line: "Stack 'em up. Don't get SQUASHD!" (same studio feel as BONKD). Name locked Dec 9, 2026.
+- A falling-block game for the Nibble This arcade: each of the 7 pieces is a Nibble bent into the shape. Separate from BONKD: don't carry over BONKD's code, characters (Todd, Grumble, Booster) or mechanics unless GEAUX asks.
+- Live at https://geaux-eth.github.io/squashd/ (GitHub Pages, main branch, root). index.html is the whole game; music.mp3 is the track ("Gameotoon" by SlimeyFox, royalty free).
+- Full design plan: the Nibble Games project doc claude/nibbles-stacker-design.md (cast, faces, line-clear cuts, Ghost, scoring, badges, leaderboard, art direction).
+- The art is still placeholder (drawn in code). Real art comes from the Nibble This studio later; never draw Nibbles from imagination.
+- Inside the arcade, the machine owns pause, sound/music and controls; the game has no pause or mute buttons of its own. Pad: stick = arrows (up spins), A = Space (Drop), B = KeyZ (spin back).
+- Words: "squashed" = a piece lands on a head (+25). "Zapped" = disappears in a line clear. The Ghost meter counts cleared lines with at least one head (50 to call the Ghost).
+- Never say "pond" in anything we write (Franky's language); say the Nibbles leaderboard.
+- When sending to the arcade: preview first, CD under "Made with" (send form), max_score about 2,000,000, min_seconds 30, declare every badge id the code sends.
