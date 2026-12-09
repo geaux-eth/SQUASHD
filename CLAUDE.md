@@ -8,4 +8,5 @@
 - Inside the arcade, the machine owns pause, sound/music and controls; the game has no pause or mute buttons of its own. Pad: stick = arrows (up spins), A = Space (Drop), B = KeyZ (spin back).
 - Words: "squashed" = a piece lands on a head (+25). "Zapped" = disappears in a line clear. The Ghost meter counts cleared lines with at least one head (50 to call the Ghost).
 - Never say "pond" in anything we write (Franky's language); say the Nibbles leaderboard.
-- When sending to the arcade: preview first, CD under "Made with" (send form), max_score about 2,000,000, min_seconds 30, declare every badge id the code sends.
+- When sending to the arcade: preview first, CD under "Made with" (send form), declare every badge id the code sends.
+- Cheating limits (max_score, min_seconds): GEAUX said not to worry about cheaters for now (Dec 9). Leave them unset (Nibble This's defaults) unless he brings it back up.
