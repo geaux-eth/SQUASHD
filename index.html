@@ -95,11 +95,30 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);font:16px/1.
 .cdots{display:flex;justify-content:center;gap:6px;margin:0 0 16px}
 .cdots i{width:9px;height:9px;border-radius:50%;border:2px solid var(--ink);background:#fff}
 .cdots i.on{background:var(--ink)}
-#btoast{position:fixed;left:50%;top:86px;z-index:60;display:flex;align-items:center;gap:10px;padding:6px 18px 6px 6px;background:var(--cream);border:3px solid var(--ink);border-radius:40px;box-shadow:0 0 0 4px #fff;transform:translate(-50%,-240%);transition:transform .35s cubic-bezier(.3,1.5,.6,1);pointer-events:none}
-#btoast.on{transform:translate(-50%,0)}
-#btoast img{width:54px;height:54px}
-#btoast small{display:block;font:12px/1 var(--small);letter-spacing:.06em;text-transform:uppercase;opacity:.7}
-#btoast b{display:block;white-space:nowrap;font:22px/1.1 var(--small);letter-spacing:.02em;color:var(--ink);text-transform:uppercase}
+#ov:has(#cardBadge:not([hidden])){background:rgba(26,27,34,.72)}
+.bstage{display:flex;flex-direction:column;align-items:center;text-align:center;perspective:900px;position:relative;padding:10px}
+.coin{width:min(58vw,260px);aspect-ratio:1;position:relative;transform-style:preserve-3d}
+.coin img{position:absolute;inset:0;width:100%;height:100%;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.coin .k{transform:rotateY(180deg)}
+.bstage.go .coin{animation:coinspin 2s linear both}
+/* drops in spinning like a flipped coin, slows down, lands face up with a little bounce */
+@keyframes coinspin{0%{transform:translateY(-70vh) rotateY(0) scale(.55);animation-timing-function:cubic-bezier(.2,.6,.4,1)}
+ 62%{transform:translateY(0) rotateY(1260deg) scale(1.06);animation-timing-function:cubic-bezier(.3,0,.4,1)}
+ 78%{transform:translateY(-22px) rotateY(1440deg) scale(1)}88%{transform:translateY(0) rotateY(1440deg) scale(1.03,.97)}94%{transform:translateY(-5px) rotateY(1440deg) scale(1)}100%{transform:translateY(0) rotateY(1440deg) scale(1)}}
+.bglow{position:absolute;left:50%;top:calc(10px + min(29vw,130px));width:min(90vw,420px);aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(circle,rgba(255,228,107,.55),rgba(255,228,107,0) 65%);opacity:0;pointer-events:none}
+.bstage.go .bglow{animation:glow .6s 1.25s ease-out both}
+@keyframes glow{from{opacity:0;scale:.6}to{opacity:1;scale:1}}
+.bspark{position:absolute;left:50%;top:calc(10px + min(29vw,130px));width:0;height:0;pointer-events:none}
+.bspark img{position:absolute;width:44px;height:44px;margin:-22px;opacity:0}
+.bstage.go .bspark img{animation:spark .8s 1.25s ease-out both}
+@keyframes spark{0%{opacity:1;transform:translate(0,0) scale(.3)}100%{opacity:0;transform:translate(var(--x),var(--y)) scale(1.1)}}
+.btxt{margin-top:18px;opacity:0}.bstage.go .btxt{animation:fadeup .45s 1.55s ease-out both}
+@keyframes fadeup{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.btxt small{display:block;font:14px/1 var(--small);letter-spacing:.12em;text-transform:uppercase;color:#fff;opacity:.85}
+.btxt h2{margin:6px 0 4px;font:44px/1 var(--display);letter-spacing:.04em;color:var(--yel);-webkit-text-stroke:2.5px var(--ink);paint-order:stroke fill;text-shadow:0 4px 0 var(--ink);text-transform:uppercase}
+.btxt p{margin:0;font:17px/1.3 var(--small);color:#fff}
+#bNext{margin-top:20px;opacity:0}.bstage.go #bNext{animation:fadeup .4s 1.9s ease-out both}
+@media (prefers-reduced-motion:reduce){.bstage.go .coin{animation:none}}
 #again{color:#fff;-webkit-text-stroke:1.2px var(--ink);paint-order:stroke fill;text-shadow:0 2px 0 var(--ink),0 3px 0 var(--ink)}
 .bounce i{display:inline-block;font-style:normal;animation:hop 1.4s ease-in-out infinite}
 @keyframes hop{0%,60%,100%{transform:translateY(0)}20%{transform:translateY(-5px) rotate(-4deg)}40%{transform:translateY(1px)}}
@@ -111,7 +130,6 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);font:16px/1.
 #cardStart .tag{display:inline-block;white-space:nowrap;font:clamp(15px,4.6vw,20px)/1.2 "Lilita One",system-ui;margin:6px 0 26px;padding:8px 18px;background:var(--cream);border:3px solid var(--ink);border-radius:999px;box-shadow:0 0 0 4px #fff}
 .big-btn{font-size:28px;min-height:64px;padding:0 40px}
 </style>
-<div id="btoast" aria-live="polite"><img alt=""><div><small>Badge</small><b></b></div></div>
 <div id="ov">
   <div class="card" id="cardStart">
     <h1 style="margin:0"><img src="art/logo.webp" fetchpriority="high" alt="SQUASHD" style="display:block;width:100%;max-width:440px;height:auto;margin:-6px auto 0"></h1>
@@ -120,6 +138,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);font:16px/1.
   </div>
   <div class="card" id="cardCredits" hidden><img class="plogo" src="art/logo_word.webp" alt="SQUASHD!"><dl class="crd"><dt>Made by</dt><dd>GEAUX</dd><dt>Nibbles art by</dt><dd>Fordenad · Lonely Lily Studios</dd><dt>Nibble This</dt><dd>CD</dd><dt>Music</dt><dd>“Gameotoon” by SlimeyFox</dd></dl><h3 class="crh">The Cast</h3><div class="cast1"><button class="cnav" id="cPrev" aria-label="Previous">‹</button><div class="cshow" id="cShow"><img id="cImg" alt=""><div class="cname"><b id="cName"></b><span id="cNum"></span></div><small id="cOwn"></small></div><button class="cnav" id="cNext" aria-label="Next">›</button></div><div class="cdots" id="cDots"></div><button class="btn" id="credBack">Back</button></div>
   <div class="card" id="cardPause" hidden><img class="plogo" src="art/logo_word.webp" alt="SQUASHD!"><div class="big ptag">Paused</div><div class="row"><button class="btn bounce" id="resume" aria-label="Resume"><span aria-hidden="true"><i style="animation-delay:0.00s">R</i><i style="animation-delay:0.07s">E</i><i style="animation-delay:0.14s">S</i><i style="animation-delay:0.21s">U</i><i style="animation-delay:0.28s">M</i><i style="animation-delay:0.35s">E</i></span></button><button class="btn alt" id="restart1">New Game</button></div></div>
+  <div class="bstage" id="cardBadge" hidden><div class="bglow"></div><div class="coin" id="bCoin"><img class="f" alt=""><img class="k" alt=""></div><div class="bspark" id="bSpark"></div><div class="btxt"><small>Badge</small><h2 id="bName"></h2><p id="bWhat"></p></div><button class="btn" id="bNext">Next</button></div>
   <div class="card" id="cardOver" hidden><div class="heads"><img src="art/gecko/face_over.webp" alt="" style="flex-grow:2.094"><img src="art/bear/face_over.webp" alt="" style="flex-grow:1.753"><img src="art/gnome/face_over.webp" alt="" style="flex-grow:1.718"><img src="art/raccoon/face_over.webp" alt="" style="flex-grow:1.933"><img src="art/wolf/face_over.webp" alt="" style="flex-grow:1.757"><img src="art/beaver/face_over.webp" alt="" style="flex-grow:1.843"><img src="art/cock/face_over.webp" alt="" style="flex-grow:1.595"></div><h2 class="gotsq" aria-label="You got SQUASHD!"><small>you got</small><img class="lw" src="art/logo_word.webp" alt=""></h2><div class="big" id="fScore">0</div><div class="hi"><span>High score</span><b id="fBest">0</b></div><div class="strip"><div><span>Level</span><b id="fLevel">1</b></div><div><span>Lines</span><b id="fLines">0</b></div><div><span>Noggins</span><b id="fSq">0</b></div><div><span>Bandits</span><b id="fGc">0</b></div></div><button class="btn bounce" id="again" aria-label="New Game"><span aria-hidden="true"><i style="animation-delay:0.00s">N</i><i style="animation-delay:0.07s">E</i><i style="animation-delay:0.14s">W</i><i style="animation-delay:0.21s">&nbsp;</i><i style="animation-delay:0.28s">G</i><i style="animation-delay:0.35s">A</i><i style="animation-delay:0.42s">M</i><i style="animation-delay:0.49s">E</i></span></button></div>
 </div>
 
@@ -268,7 +287,7 @@ const headOf=g=>g.cells[g.head];
 /* The intact cannonball bear's head sits across both top cells, so both count as head. */
 const headCells=g=>PART[g.t]?g.cells.filter(c=>c.s===0):g.t==='O'&&g.cells.length===4&&g.head===0?[g.cells[0],g.cells[1]]:[headOf(g)];
 const isHead=(g,x,y)=>headCells(g).some(h=>h.x===x&&h.y===y);
-function start(){if(!READY)return;clearTimeout(ovTimer);bq.length=0;$('btoast').classList.remove('on');grid=[...Array(ROWS)].map(()=>Array(COLS).fill(null));groups=[];bag=[];queue=[];for(let i=0;i<3;i++)queue.push(draw7());
+function start(){if(!READY)return;clearTimeout(ovTimer);bq.length=0;grid=[...Array(ROWS)].map(()=>Array(COLS).fill(null));groups=[];bag=[];queue=[];for(let i=0;i<3;i++)queue.push(draw7());
  score=lines=squishes=meter=gcombos=0;mPos=0;booing=null;level=1;over=0;overT=0;paused=0;combo=-1;clearing=null;badges={};parts.length=pops.length=0;started=1;spawn();showOv(null);initAudio()}
 function spawn(){const t=queue.shift();queue.push(draw7());const n=TYPES[t].n;
  cur={t,r:0,ra:0,va:0,x:t==='G'?4:n==2?4:3,y:t==='G'?TOP:1,born:performance.now()};cur.vx=cur.x;cur.vy=cur.y-1;dropT=lockT=lockMoves=0;if(!fits(cur,0,cur.x,cur.y))gameOver()}
@@ -338,14 +357,20 @@ function gameOver(){if(over)return;checkScoreBadges();over=1;overT=0;cur=null;ca
  save.squashed+=squishes;save.bestLevel=Math.max(save.bestLevel,level);
  nt({type:'score',score});nt({type:'stat',id:'squashed',value:save.squashed,label:'Noggins'});post({type:'nibbles-save',data:save});
  $('fScore').textContent=score.toLocaleString();$('fLevel').textContent=level;$('fLines').textContent=lines;$('fBest').textContent=best.toLocaleString();$('fSq').textContent=squishes;$('fGc').textContent=gcombos;
- ovTimer=setTimeout(()=>{showOv('cardOver');fitStrip();setTimeout(badgeToast,500);setTimeout(()=>canNew=1,700)},1100)}
+ ovTimer=setTimeout(()=>badgeMoment(()=>{showOv('cardOver');fitStrip();setTimeout(()=>canNew=1,700)}),1100)}
 /* the six badges (GEAUX, Dec 10): head-hunter, all-clear, genius, level-20, level-50, millionaire */
 function checkScoreBadges(){if(score>=1e6)badge('millionaire');if((save.squashed||0)+squishes>=10000)badge('head-hunter')}
 const BADGES={'head-hunter':'Head Hunter','all-clear':'All Clear','genius':'Genius','level-20':'XX','level-50':'Elite','millionaire':'Millionaire'};
 for(const id in BADGES){const im=trk(new Image());im.src='art/badges/'+id+'.webp'}
-const bq=[];let bShow=0;
-/* a small pop-up with the badge's picture, one at a time — only after the run is over, never during play (GEAUX, Dec 10) */
-function badgeToast(){if(bShow||!bq.length)return;const next=()=>{const b=bq.shift();if(!b){bShow=0;return}bShow=1;const t=$('btoast');t.querySelector('img').src='art/badges/'+b+'.webp';t.querySelector('b').textContent=BADGES[b];t.classList.add('on');sfx('level');setTimeout(()=>{t.classList.remove('on');setTimeout(next,450)},2600)};next()}
+const bq=[];
+const BWHAT={'head-hunter':'10,000 noggins zapped.','all-clear':'You cleared the floor.','genius':'The Bandit cleared the floor.','level-20':'You made it to level 20.','level-50':'You made it to level 50.','millionaire':'A million points in one run.'};
+/* the badge moment (GEAUX, Dec 10): after the run, before the end card, each badge drops in spinning like a coin and lands */
+$('bSpark').innerHTML=[0,1,2,3,4,5,6,7].map(k=>{const a=k*Math.PI/4+.3,d=130+(k%2)*40;return `<img src="art/fx/sparkle.webp" alt="" style="--x:${Math.cos(a)*d}px;--y:${Math.sin(a)*d}px">`}).join('');
+function badgeMoment(done){if(!bq.length)return done();const id=bq.shift(),st=$('cardBadge');
+ for(const im of $('bCoin').querySelectorAll('img'))im.src='art/badges/'+id+'.webp';$('bName').textContent=BADGES[id];$('bWhat').textContent=BWHAT[id]||'';
+ $('bNext').textContent=bq.length?'Next':'Continue';st.classList.remove('go');showOv('cardBadge');void st.offsetWidth;st.classList.add('go');
+ setTimeout(()=>{sfx('level');haptic([40,30,60])},1250);
+ let ok=0;setTimeout(()=>ok=1,900);$('bNext').onclick=()=>{if(ok)badgeMoment(done)}}
 function badge(id){if(!badges[id]){badges[id]=1;nt({type:'badge',id});if(BADGES[id])bq.push(id)}}
 function setPause(p){if(!started||over)return;paused=p;showOv(p?'cardPause':null)}
 /* ---------- fx ---------- */
@@ -583,7 +608,7 @@ function $(id){return document.getElementById(id)}
 function fitStrip(){{const e=$('fScore');e.style.fontSize='';let fs=parseFloat(getComputedStyle(e).fontSize);const mw=e.parentElement.clientWidth-60;while(e.offsetWidth>mw&&fs>24){fs-=2;e.style.fontSize=fs+'px'}}const fit=el=>{el.style.fontSize='';let fs=parseFloat(getComputedStyle(el).fontSize);const box=el.parentElement.clientWidth-6;while(el.scrollWidth>box&&fs>8){fs-=.5;el.style.fontSize=fs+'px'}return fs};
  /* labels shrink together so they match; each number shrinks on its own (only a huge high score ever needs to) */
  const ls=[...document.querySelectorAll('.strip span')];const m=Math.min(...ls.map(fit));for(const el of ls)el.style.fontSize=m+'px';for(const el of document.querySelectorAll('.strip b'))fit(el)}
-function showOv(id){$('ov').hidden=!id;for(const c of['cardStart','cardPause','cardOver','cardCredits'])$(c).hidden=c!==id;if(id)$(id).querySelector('.btn').focus({preventScroll:true})}
+function showOv(id){$('ov').hidden=!id;for(const c of['cardStart','cardPause','cardOver','cardCredits','cardBadge'])$(c).hidden=c!==id;if(id)$(id).querySelector('.btn').focus({preventScroll:true})}
 function buildCast(){if(!$('cast'))return;$('cast').innerHTML=PIECES.map(t=>`<canvas data-t="${t}" width="120" height="120"></canvas>`).join('')+'<canvas data-t="G" width="120" height="120"></canvas>';
  const sts=['look','laugh','worry','grump','look','surprise','laugh'];let i=0;
  for(const c of $('cast').querySelectorAll('canvas')){if(c.dataset.t==='G'){spook(c.getContext('2d'),60,60,84);continue}const d=TYPES[c.dataset.t],g=c.getContext('2d'),xs=d.c.map(a=>a[0]),ys=d.c.map(a=>a[1]),x0=Math.min(...xs),y0=Math.min(...ys),cw=Math.max(...xs)-x0+1,ch=Math.max(...ys)-y0+1,k=Math.min(108/cw,108/ch,52);
