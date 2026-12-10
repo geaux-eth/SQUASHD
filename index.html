@@ -276,12 +276,14 @@ function lock(){if(cur.t==='G')return boo();const cs=cellsOf(cur);if(cs.some(c=>
  const g={id:++gid,bx:cur.x,by:cur.y,r:cur.r,t:cur.t,col:TYPES[cur.t].col,cells:cs.map(c=>({x:c.x,y:c.y,s:c.s})),segs:TYPES[cur.t].segs,head:0,dy:0,squishT:0,popT:0,land:.25,blink:Math.random()*3};
  let sq=0;const hit=new Set();for(const c of g.cells){const b=c.y+1<ROWS&&grid[c.y+1][c.x];if(b&&b.g!==g&&!hit.has(b.g)&&isHead(b.g,c.x,c.y+1)){hit.add(b.g);b.g.squishT=.8;sq++;stars(c.x,c.y+1)}}
  for(const c of g.cells)grid[c.y][c.x]={g,s:c.s};groups.push(g);cur=null;canHold=1;
- if(sq){squishes+=sq;nogT=performance.now();score+=25*sq;pop(sq>1?'NOGGINS! \u00d7'+sq:'NOGGIN!',g.cells[0].x+.5,g.cells[0].y-TOP-.4,YEL,.85);pop('+'+25*sq,g.cells[0].x+.5,g.cells[0].y-TOP+.6,CREAM,.6);sfx('squish');haptic([30]);if(squishes>=25)badge('squasher')}else sfx('lock');
+ if(sq){sfx('squish');haptic([30])}else sfx('lock');
  if(!checkLines()){combo=-1;spawn()}}
 /* Ghost meter: +1 for every cleared line that has at least one head in it (1 head or 5, it's one unit). */
 function addMeter(n){meter+=n;if(meter>=GHOST_EVERY){meter-=GHOST_EVERY;if(queue[0]!=='G')queue.unshift('G');pop('Bandit next!',COLS/2,6,'#DDE0FF',1)}}
 function checkLines(gh){const full=[];for(let y=0;y<ROWS;y++)if(grid[y].every(Boolean))full.push(y);
- if(full.length){let hz=0;for(const y of full){let any=0;for(let x=0;x<COLS;x++){if(isHead(grid[y][x].g,x,y))any=1}hz+=any}addMeter(hz);clearing={rows:full,t:0};combo++;const n=full.length;
+ if(full.length){let hz=0;const nog=new Set();for(const y of full){let any=0;for(let x=0;x<COLS;x++){if(isHead(grid[y][x].g,x,y)){any=1;nog.add(grid[y][x].g)}}hz+=any}addMeter(hz);
+  /* noggins: each Nibble whose head is zapped by the clear (GEAUX, Dec 10: not for landing on a head) */
+  if(nog.size){const nh=nog.size;squishes+=nh;nogT=performance.now();score+=25*nh;const py=full[full.length-1]-TOP+1.3;setTimeout(()=>{pop(nh>1?'NOGGINS! \u00d7'+nh:'NOGGIN!',COLS/2,py,YEL,.85);pop('+'+25*nh,COLS/2,py+.9,CREAM,.6)},250);if(squishes>=25)badge('squasher')}clearing={rows:full,t:0};combo++;const n=full.length;
   for(const y of full)for(let x=0;x<COLS;x++)burst(x,y,grid[y][x].g.col);
   if(CALL[n])pop(CALL[n],COLS/2,full[0]-TOP-.3,n==4?YEL:CREAM,n==4?1.5:1.1);if(gh){const fy=full[0]-TOP-2.2;setTimeout(()=>{pop('Bandit combo!',COLS/2,fy,'#DDE0FF',1.15);sfx('boo')},450)}else if(combo>0)pop('Combo ×'+(combo+1),COLS/2,full[0]-TOP+1.1,CREAM,.75);
   sfx(n==4?'four':'clear');haptic(n==4?[60,40,60,40,120]:[40]);shake=n==4?13:5;
@@ -355,7 +357,7 @@ function update(dt){
  const dir=(held.ArrowRight||held.KeyD?1:0)-(held.ArrowLeft||held.KeyA?1:0);
  if(dir&&dir===das){dasT+=dt;while(dasT>.21){if(!move(dir)){dasT=.16;break}dasT-=.05}}else{das=dir;dasT=0}
  const down=held.ArrowDown||held.KeyS,gv=cur.t==='G'?(down?40:Math.max(320,fallMs())):down?40:fallMs();
- if(onGround()){if((lockT+=dt*1000)>(cur.t==='G'?250:500))lock()}else if((dropT+=dt*1000)>=gv){dropT=0;cur.y++;if(down)score++}
+ if(onGround()){if((lockT+=dt*1000)>(cur.t==='G'?250:tp?1000:500))lock()}else if((dropT+=dt*1000)>=gv){dropT=0;cur.y++;if(down)score++}
  if(cur){cur.vx+=(cur.x-cur.vx)*Math.min(1,dt*26);cur.vy+=(cur.y-cur.vy)*Math.min(1,dt*30);cur.va+=(cur.ra-cur.va)*Math.min(1,dt*22)}}
 /* ---------- layout & drawing ---------- */
 const cv=$('cv'),cx=cv.getContext('2d');let W,H,dpr,Lc,bx,by,land;const card={};
@@ -510,7 +512,10 @@ cv.addEventListener('pointerdown',e=>{initAudio();if(!started||over||paused)retu
 cv.addEventListener('pointermove',e=>{if(!tp||!cur||clearing)return;const st=Lc*.9;let dx=e.clientX-tp.x,dy=e.clientY-tp.y;const tx=e.clientX-tp.sx,ty=e.clientY-tp.sy;
  if(!tp.ax&&Math.hypot(tx,ty)>12)tp.ax=ty>0&&ty>Math.abs(tx)*.8?'v':'h';
  if(tp.ax==='h'){while(dx>st){move(1);tp.x+=st;dx-=st;tp.moved=1}while(dx<-st){move(-1);tp.x-=st;dx+=st;tp.moved=1}}
- if(tp.ax==='v'){while(dy>Lc){softDrop();tp.y+=Lc;dy-=Lc;tp.moved=1}if(dy<0)tp.y=e.clientY}});
+ const sx=e.clientX-(tp.lx??e.clientX),sy=e.clientY-(tp.ly??e.clientY);tp.lx=e.clientX;tp.ly=e.clientY;
+ if(tp.ax==='v'){if(Math.abs(sy)>=Math.abs(sx)){tp.x+=sx;dx-=sx}/* drift while dragging down is ignored */
+  if(Math.abs(dx)>st*1.1){tp.ax='h';tp.y=e.clientY}else{while(dy>Lc){softDrop();tp.y+=Lc;dy-=Lc;tp.moved=1}if(dy<0)tp.y=e.clientY}}
+ if(tp.ax==='h'&&dy>Lc*1.4&&dy>Math.abs(dx)*1.5){tp.ax='v';tp.x=e.clientX}});
 cv.addEventListener('pointerup',e=>{if(!tp)return;const dt=performance.now()-tp.t,tx=e.clientX-tp.sx,ty=e.clientY-tp.sy;
  if(cur&&!clearing&&!over){if(dt<280&&tp.ax==='v'&&ty>Lc*2)hardDrop();else if(!tp.moved&&dt<320&&Math.hypot(tx,ty)<14)rotate(1)}tp=null});
 cv.addEventListener('pointercancel',()=>tp=null);
