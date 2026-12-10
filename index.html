@@ -32,15 +32,17 @@ html,body{margin:0;height:100%;height:100dvh;overflow:hidden;background:var(--bg
 .btn:focus-visible{outline:3px solid var(--yel);outline-offset:3px}
 .btn:active{transform:translateY(2px)}
 .pad{position:fixed;left:0;right:0;bottom:0;display:none;gap:10px;padding:10px 12px max(12px,env(safe-area-inset-bottom));justify-content:center}
-.pad .btn{flex:1;max-width:110px;padding:0 6px;font-size:22px;min-height:58px}
+.pad .btn{flex:1;max-width:92px;padding:0 4px;font-size:21px;min-height:62px;touch-action:none}.pad .arr{max-width:84px;display:grid;place-items:center}.pad .btn{-webkit-tap-highlight-color:transparent;outline:none}.pad .arr svg{pointer-events:none}.pad .padgap{flex:.35}.pad .btn:active,.pad .btn.dn{transform:translateY(3px);box-shadow:0 0 0 4px #fff,inset 0 -2px 0 rgba(0,0,0,.18)}
 .on .pad{display:flex}
 @media (orientation:landscape){.pad{left:auto;flex-direction:column;width:100px;padding:10px;justify-content:flex-end}.pad .btn{flex:none;min-height:54px}}
 </style>
 <canvas id="cv" aria-label="Game board"></canvas>
 <div class="pad">
-  <button class="btn alt" data-k="KeyZ" aria-label="Spin left">↺</button>
-  <button class="btn alt" data-k="KeyX" aria-label="Spin right">↻</button>
+  <button class="btn alt arr" data-k="ArrowLeft" data-hold aria-label="Left"><svg viewBox="0 0 20 20" width="30" height="30" aria-hidden="true"><path d="M15 3 4 10l11 7z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>
   <button class="btn" data-k="Space">Drop</button>
+  <i class="padgap"></i>
+  <button class="btn" data-k="KeyX">Spin</button>
+  <button class="btn alt arr" data-k="ArrowRight" data-hold aria-label="Right"><svg viewBox="0 0 20 20" width="30" height="30" aria-hidden="true"><path d="M5 3l11 7-11 7z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>
 </div>
 
 <style>
@@ -545,7 +547,10 @@ function onKey(code,down){if(down&&held[code])return;held[code]=down;if(!down)re
   case'Space':hardDrop();break;case'ArrowDown':case'KeyS':softDrop();break}}
 const KEYS=new Set(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Space']);
 addEventListener('keydown',e=>{if(KEYS.has(e.code))e.preventDefault();if(!e.repeat)onKey(e.code,1)});addEventListener('keyup',e=>onKey(e.code,0));
-for(const b of document.querySelectorAll('[data-k]'))b.addEventListener('pointerdown',e=>{e.preventDefault();onKey(b.dataset.k,1);onKey(b.dataset.k,0)});
+for(const b of document.querySelectorAll('[data-k]')){const k=b.dataset.k,hold='hold' in b.dataset;
+ b.addEventListener('pointerdown',e=>{e.preventDefault();b.classList.add('dn');onKey(k,1);if(hold)b.setPointerCapture(e.pointerId);else onKey(k,0)});
+ const up=()=>{b.classList.remove('dn');if(hold)onKey(k,0)};for(const ev of['pointerup','pointercancel','lostpointercapture'])b.addEventListener(ev,up);
+ b.addEventListener('contextmenu',e=>e.preventDefault())}
 let tp=null;
 cv.addEventListener('pointerdown',e=>{initAudio();if(!started||over||paused)return;tp={x:e.clientX,y:e.clientY,sx:e.clientX,sy:e.clientY,t:performance.now(),moved:0};cv.setPointerCapture(e.pointerId)});
 /* Each swipe locks to one direction once it has moved a little: a slanted downward swipe never slides the piece sideways. */
