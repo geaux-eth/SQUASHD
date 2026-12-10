@@ -6,11 +6,12 @@
 - Full design plan: the Nibble Games project doc claude/nibbles-stacker-design.md (cast, faces, line-clear cuts, Ghost, scoring, badges, leaderboard, art direction).
 - The art is the real Nibble art (art/), from ChatGPT sheets GEAUX makes; never draw Nibbles from imagination. Nothing that isn't final art may ever show: PLAY stays "LOADING…" until every picture and font has loaded (trk() wraps every new Image).
 - Fonts: Frankys for big text (numbers, buttons, titles), Lilita One (embedded as LilitaE) for small labels.
-- Players see "noggins" for heads landed on ("NOGGIN!" / "NOGGINS! ×2"); the code still says squishes.
+- Noggins (GEAUX, Dec 10) = Nibbles whose head is zapped by a line clear, +25 each ("NOGGIN!" / "NOGGINS! ×2"); landing on a head only squashes the face, it does not score. The code still says squishes.
 - Inside the arcade, the machine owns pause, sound/music and controls; the game has no pause or mute buttons of its own. Pad: stick = arrows (up spins), A = Space (Drop), B = KeyZ (spin back).
 - The Ghost power-up is called "the Bandit" to players (GEAUX, Dec 10): "Bandit next!", "Bandit combo!", "Bandit combos" on the end card. Ghost #3415's animation frames are art/ghost/{float,ready,boo,poof}0-5.webp (cut from his 4 sheets; _o = outlined, for the meter).
-- Words: "squashed" = a piece lands on a head (+25). "Zapped" = disappears in a line clear. The Ghost meter counts cleared lines with at least one head (25 to call the Ghost; GEAUX halved it from 50 on Dec 10).
+- Words: "squashed" = a piece lands on a head (face reaction only). "Zapped" = disappears in a line clear. The Ghost meter counts cleared lines with at least one head (25 to call the Ghost; GEAUX halved it from 50 on Dec 10).
 - Never say "pond" in anything we write (Franky's language); say the Nibbles leaderboard.
 - NEVER send, edit or take live anything on Nibble This (send_game, edit_game, go_live, item pictures) without GEAUX's explicit permission first (GEAUX, Dec 9: it was sent as a preview without asking, before the art was ready). The game is NOT to go public until the Nibble art is done.
 - When sending to the arcade: preview first, declare every badge id the code sends. No "Made with" credit: GEAUX made SQUASHD himself (Dec 10). CD is only credited as the holder of Raccoon #5707, the S piece.
 - Cheating limits (max_score, min_seconds): GEAUX said not to worry about cheaters for now (Dec 9). Leave them unset (Nibble This's defaults) unless he brings it back up.
+- Touch tuck (Dec 10): a downward drag ignores sideways drift, but a deliberate sideways push (about a cell) switches to sliding, and a piece resting on the stack waits 1 s to lock while the finger is down. Only a quick flick hard-drops.
