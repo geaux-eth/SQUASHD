@@ -562,7 +562,7 @@ cv.addEventListener('pointercancel',()=>tp=null);
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&!caps.includes('pause'))setPause(1)});
 /* ---------- sound ---------- */
 let ac=null,vol=.7,musicVol=.6,muted=false,vib=true,mg=null,sg=null;
-function initAudio(){try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}if(ac){if(ac.state==='suspended')ac.resume();return}try{ac=new(window.AudioContext||window.webkitAudioContext)();const lim=ac.createDynamicsCompressor();lim.threshold.value=-6;lim.ratio.value=12;lim.connect(ac.destination);
+function initAudio(){try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}if(ac){if(ac.state==='suspended')ac.resume();return}try{const AC=window.AudioContext||window.webkitAudioContext;try{ac=new AC({latencyHint:'interactive'})}catch(e){ac=new AC()}const lim=ac.createDynamicsCompressor();lim.threshold.value=-6;lim.ratio.value=12;lim.connect(ac.destination);
  sg=ac.createGain();sg.gain.value=1.8;sg.connect(lim);mg=ac.createGain();mg.gain.value=0;mg.connect(lim);loadMusic()}catch(e){}}
 /* Music: the game's track (music.mp3), looped with Web Audio so there's no gap at the seam.
    Plays during a game, stops while paused and after Game Over, restarts from the top on New Game.
@@ -575,8 +575,11 @@ setInterval(()=>{if(!ac||!mg)return;mg.gain.setTargetAtTime(muted?0:musicVol*.16
  else if(!play&&mSrc){mPos=(ac.currentTime-mAt)%end;try{mSrc.stop()}catch(e){}mSrc.disconnect();mSrc=null}},100);
 function tone(f,d,type,v,slide){if(!ac||muted)return;const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(f,t);
  if(slide)o.frequency.exponentialRampToValueAtTime(f*slide,t+d);g.gain.setValueAtTime(v*vol,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(sg);o.start(t);o.stop(t+d+.02)}
-function sfx(k){if(k==='move')tone(520,.04,'square',.03);else if(k==='spin')tone(260,.14,'sine',.14,2.4);else if(k==='lock')tone(150,.14,'triangle',.25,.55);
- else if(k==='squish'){tone(240,.2,'square',.07,.45);setTimeout(()=>tone(700,.12,'sine',.1,1.6),70)}
+/* Phone speakers can't play much below ~400 Hz, so a low tone that slides up is heard late. Every input sound starts with something a phone can play: a click and a tone above 500 Hz from the first instant. */
+let nBuf=null;function click(v,hp){if(!ac||muted)return;if(!nBuf){nBuf=ac.createBuffer(1,Math.floor(ac.sampleRate*.03),ac.sampleRate);const d=nBuf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,3)}
+ const t=ac.currentTime,n=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();n.buffer=nBuf;f.type='highpass';f.frequency.value=hp;g.gain.value=v*vol;n.connect(f).connect(g).connect(sg);n.start(t)}
+function sfx(k){if(k==='move'){tone(880,.035,'square',.035);click(.08,3000)}else if(k==='spin'){tone(620,.09,'triangle',.16,1.7);click(.12,2500)}else if(k==='lock'){tone(330,.12,'square',.07,.45);tone(150,.14,'triangle',.22,.55);click(.35,1200)}
+ else if(k==='squish'){tone(480,.16,'square',.07,.45);tone(760,.12,'sine',.1,1.6);click(.3,1500)}
  else if(k==='clear')[523,659,784].forEach((f,i)=>setTimeout(()=>tone(f,.22,'triangle',.12),i*60));
  else if(k==='four')[523,659,784,1047].forEach((f,i)=>setTimeout(()=>tone(f,.3,'square',.07),i*80));
  else if(k==='level')[392,523,659,784].forEach((f,i)=>setTimeout(()=>tone(f,.18,'triangle',.12),i*70));
