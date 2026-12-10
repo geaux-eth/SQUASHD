@@ -95,6 +95,11 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);font:16px/1.
 .cdots{display:flex;justify-content:center;gap:6px;margin:0 0 16px}
 .cdots i{width:9px;height:9px;border-radius:50%;border:2px solid var(--ink);background:#fff}
 .cdots i.on{background:var(--ink)}
+#btoast{position:fixed;left:50%;top:86px;z-index:60;display:flex;align-items:center;gap:10px;padding:6px 18px 6px 6px;background:var(--cream);border:3px solid var(--ink);border-radius:40px;box-shadow:0 0 0 4px #fff;transform:translate(-50%,-240%);transition:transform .35s cubic-bezier(.3,1.5,.6,1);pointer-events:none}
+#btoast.on{transform:translate(-50%,0)}
+#btoast img{width:54px;height:54px}
+#btoast small{display:block;font:12px/1 var(--small);letter-spacing:.06em;text-transform:uppercase;opacity:.7}
+#btoast b{display:block;white-space:nowrap;font:22px/1.1 var(--small);letter-spacing:.02em;color:var(--ink);text-transform:uppercase}
 #again{color:#fff;-webkit-text-stroke:1.2px var(--ink);paint-order:stroke fill;text-shadow:0 2px 0 var(--ink),0 3px 0 var(--ink)}
 .bounce i{display:inline-block;font-style:normal;animation:hop 1.4s ease-in-out infinite}
 @keyframes hop{0%,60%,100%{transform:translateY(0)}20%{transform:translateY(-5px) rotate(-4deg)}40%{transform:translateY(1px)}}
@@ -106,6 +111,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);font:16px/1.
 #cardStart .tag{display:inline-block;white-space:nowrap;font:clamp(15px,4.6vw,20px)/1.2 "Lilita One",system-ui;margin:6px 0 26px;padding:8px 18px;background:var(--cream);border:3px solid var(--ink);border-radius:999px;box-shadow:0 0 0 4px #fff}
 .big-btn{font-size:28px;min-height:64px;padding:0 40px}
 </style>
+<div id="btoast" aria-live="polite"><img alt=""><div><small>Badge</small><b></b></div></div>
 <div id="ov">
   <div class="card" id="cardStart">
     <h1 style="margin:0"><img src="art/logo.webp" fetchpriority="high" alt="SQUASHD" style="display:block;width:100%;max-width:440px;height:auto;margin:-6px auto 0"></h1>
@@ -262,7 +268,7 @@ const headOf=g=>g.cells[g.head];
 /* The intact cannonball bear's head sits across both top cells, so both count as head. */
 const headCells=g=>PART[g.t]?g.cells.filter(c=>c.s===0):g.t==='O'&&g.cells.length===4&&g.head===0?[g.cells[0],g.cells[1]]:[headOf(g)];
 const isHead=(g,x,y)=>headCells(g).some(h=>h.x===x&&h.y===y);
-function start(){if(!READY)return;clearTimeout(ovTimer);grid=[...Array(ROWS)].map(()=>Array(COLS).fill(null));groups=[];bag=[];queue=[];for(let i=0;i<3;i++)queue.push(draw7());
+function start(){if(!READY)return;clearTimeout(ovTimer);bq.length=0;$('btoast').classList.remove('on');grid=[...Array(ROWS)].map(()=>Array(COLS).fill(null));groups=[];bag=[];queue=[];for(let i=0;i<3;i++)queue.push(draw7());
  score=lines=squishes=meter=gcombos=0;mPos=0;booing=null;level=1;over=0;overT=0;paused=0;combo=-1;clearing=null;badges={};parts.length=pops.length=0;started=1;spawn();showOv(null);initAudio()}
 function spawn(){const t=queue.shift();queue.push(draw7());const n=TYPES[t].n;
  cur={t,r:0,ra:0,va:0,x:t==='G'?4:n==2?4:3,y:t==='G'?TOP:1,born:performance.now()};cur.vx=cur.x;cur.vy=cur.y-1;dropT=lockT=lockMoves=0;if(!fits(cur,0,cur.x,cur.y))gameOver()}
@@ -332,10 +338,15 @@ function gameOver(){if(over)return;checkScoreBadges();over=1;overT=0;cur=null;ca
  save.squashed+=squishes;save.bestLevel=Math.max(save.bestLevel,level);
  nt({type:'score',score});nt({type:'stat',id:'squashed',value:save.squashed,label:'Noggins'});post({type:'nibbles-save',data:save});
  $('fScore').textContent=score.toLocaleString();$('fLevel').textContent=level;$('fLines').textContent=lines;$('fBest').textContent=best.toLocaleString();$('fSq').textContent=squishes;$('fGc').textContent=gcombos;
- ovTimer=setTimeout(()=>{showOv('cardOver');fitStrip();setTimeout(()=>canNew=1,700)},1100)}
+ ovTimer=setTimeout(()=>{showOv('cardOver');fitStrip();setTimeout(badgeToast,500);setTimeout(()=>canNew=1,700)},1100)}
 /* the six badges (GEAUX, Dec 10): head-hunter, all-clear, genius, level-20, level-50, millionaire */
 function checkScoreBadges(){if(score>=1e6)badge('millionaire');if((save.squashed||0)+squishes>=10000)badge('head-hunter')}
-function badge(id){if(!badges[id]){badges[id]=1;nt({type:'badge',id})}}
+const BADGES={'head-hunter':'Head Hunter','all-clear':'All Clear','genius':'Genius','level-20':'XX','level-50':'Elite','millionaire':'Millionaire'};
+for(const id in BADGES){const im=trk(new Image());im.src='art/badges/'+id+'.webp'}
+const bq=[];let bShow=0;
+/* a small pop-up with the badge's picture, one at a time — only after the run is over, never during play (GEAUX, Dec 10) */
+function badgeToast(){if(bShow||!bq.length)return;const next=()=>{const b=bq.shift();if(!b){bShow=0;return}bShow=1;const t=$('btoast');t.querySelector('img').src='art/badges/'+b+'.webp';t.querySelector('b').textContent=BADGES[b];t.classList.add('on');sfx('level');setTimeout(()=>{t.classList.remove('on');setTimeout(next,450)},2600)};next()}
+function badge(id){if(!badges[id]){badges[id]=1;nt({type:'badge',id});if(BADGES[id])bq.push(id)}}
 function setPause(p){if(!started||over)return;paused=p;showOv(p?'cardPause':null)}
 /* ---------- fx ---------- */
 function burst(x,y,col){if(Math.random()<.35)parts.push({x:x+.5,y:y-TOP+.5,vx:(Math.random()-.5)*10,vy:-Math.random()*9-3,r:.12+Math.random()*.15,col,t:0,img:'sparkle',w:.8+Math.random()*.5,rot:Math.random()*.6-.3})}
@@ -569,7 +580,7 @@ if(inM)try{parent.postMessage({type:'nibbles-pad-ready'},'*');
 /* ---------- overlays & boot ---------- */
 function $(id){return document.getElementById(id)}
 /* shrink any stat label or number that doesn't fit its box */
-function fitStrip(){const fit=el=>{el.style.fontSize='';let fs=parseFloat(getComputedStyle(el).fontSize);const box=el.parentElement.clientWidth-6;while(el.scrollWidth>box&&fs>8){fs-=.5;el.style.fontSize=fs+'px'}return fs};
+function fitStrip(){{const e=$('fScore');e.style.fontSize='';let fs=parseFloat(getComputedStyle(e).fontSize);const mw=e.parentElement.clientWidth-60;while(e.offsetWidth>mw&&fs>24){fs-=2;e.style.fontSize=fs+'px'}}const fit=el=>{el.style.fontSize='';let fs=parseFloat(getComputedStyle(el).fontSize);const box=el.parentElement.clientWidth-6;while(el.scrollWidth>box&&fs>8){fs-=.5;el.style.fontSize=fs+'px'}return fs};
  /* labels shrink together so they match; each number shrinks on its own (only a huge high score ever needs to) */
  const ls=[...document.querySelectorAll('.strip span')];const m=Math.min(...ls.map(fit));for(const el of ls)el.style.fontSize=m+'px';for(const el of document.querySelectorAll('.strip b'))fit(el)}
 function showOv(id){$('ov').hidden=!id;for(const c of['cardStart','cardPause','cardOver','cardCredits'])$(c).hidden=c!==id;if(id)$(id).querySelector('.btn').focus({preventScroll:true})}
