@@ -8,7 +8,7 @@
 - Fonts: Frankys for big text (numbers, buttons, titles), Lilita One (embedded as LilitaE) for small labels.
 - Players see "noggins" for heads landed on ("NOGGIN!" / "NOGGINS! ×2"); the code still says squishes.
 - Inside the arcade, the machine owns pause, sound/music and controls; the game has no pause or mute buttons of its own. Pad: stick = arrows (up spins), A = Space (Drop), B = KeyZ (spin back).
-- The Ghost power-up is called "the Bandit" to players (GEAUX, Dec 10): "Bandit next!", "Bandit combo!", "Bandit combos" on the end card. Ghost #3415's animation frames are art/ghost/{float,ready,boo,poof}0-5.png (cut from his 4 sheets; _o = outlined, for the meter).
+- The Ghost power-up is called "the Bandit" to players (GEAUX, Dec 10): "Bandit next!", "Bandit combo!", "Bandit combos" on the end card. Ghost #3415's animation frames are art/ghost/{float,ready,boo,poof}0-5.webp (cut from his 4 sheets; _o = outlined, for the meter).
 - Words: "squashed" = a piece lands on a head (+25). "Zapped" = disappears in a line clear. The Ghost meter counts cleared lines with at least one head (25 to call the Ghost; GEAUX halved it from 50 on Dec 10).
 - Never say "pond" in anything we write (Franky's language); say the Nibbles leaderboard.
 - NEVER send, edit or take live anything on Nibble This (send_game, edit_game, go_live, item pictures) without GEAUX's explicit permission first (GEAUX, Dec 9: it was sent as a preview without asking, before the art was ready). The game is NOT to go public until the Nibble art is done.
