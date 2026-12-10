@@ -32,17 +32,26 @@ html,body{margin:0;height:100%;height:100dvh;overflow:hidden;background:var(--bg
 .btn:focus-visible{outline:3px solid var(--yel);outline-offset:3px}
 .btn:active{transform:translateY(2px)}
 .pad{position:fixed;left:0;right:0;bottom:0;display:none;gap:10px;padding:10px 12px max(12px,env(safe-area-inset-bottom));justify-content:center}
-.pad .btn{flex:1;max-width:92px;padding:0 4px;font-size:21px;min-height:62px;touch-action:none}.pad .arr{max-width:84px;display:grid;place-items:center}.pad .btn{-webkit-tap-highlight-color:transparent;outline:none}.pad .arr svg{pointer-events:none}.pad .padgap{flex:.35}.pad .btn:active,.pad .btn.dn{transform:translateY(3px);box-shadow:0 0 0 4px #fff,inset 0 -2px 0 rgba(0,0,0,.18)}
+.pad .ib{flex:1;max-width:88px;padding:0;margin:0;border:0;background:none;position:relative;touch-action:none;-webkit-tap-highlight-color:transparent;outline:none;cursor:pointer}
+.pad .ib img{display:block;width:100%;height:auto;pointer-events:none;-webkit-user-drag:none}
+.pad .ib .dnim{position:absolute;left:0;bottom:0;visibility:hidden}.pad .ib.dn .up{visibility:hidden}.pad .ib.dn .dnim{visibility:visible}
+.pad .padgap{flex:.35}
+.artbtn{display:block;margin:18px auto 0;padding:0;border:0;background:none;position:relative;cursor:pointer;-webkit-tap-highlight-color:transparent;outline:none;touch-action:manipulation}
+.artbtn img{display:block;width:100%;height:auto;pointer-events:none;-webkit-user-drag:none}.artbtn .dnim{position:absolute;left:0;bottom:0;visibility:hidden}
+.artbtn.dn .up{visibility:hidden}.artbtn.dn .dnim{visibility:visible}
+#play{width:75px}#credits{width:150px;margin-top:16px}#credBack{width:104px;margin-top:14px}
+#play .ld{display:none;position:absolute;inset:0;place-items:center;font:20px/1 var(--small);letter-spacing:.06em;color:var(--ink)}
+#play:disabled{cursor:default}#play:disabled img{visibility:hidden!important}#play:disabled .ld{display:grid}
 .on .pad{display:flex}
-@media (orientation:landscape){.pad{left:auto;flex-direction:column;width:100px;padding:10px;justify-content:flex-end}.pad .btn{flex:none;min-height:54px}}
+@media (orientation:landscape){.pad{left:auto;flex-direction:column;width:100px;padding:10px;justify-content:flex-end}.pad .ib{flex:none;width:80px}.pad .padgap{display:none}}
 </style>
 <canvas id="cv" aria-label="Game board"></canvas>
 <div class="pad">
-  <button class="btn alt arr" data-k="ArrowLeft" data-hold aria-label="Left"><svg viewBox="0 0 20 20" width="30" height="30" aria-hidden="true"><path d="M15 3 4 10l11 7z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>
-  <button class="btn" data-k="Space">Drop</button>
+  <button class="ib" data-k="ArrowLeft" data-hold aria-label="Left"><img class="up" src="art/ui/left_up.webp" alt=""><img class="dnim" src="art/ui/left_dn.webp" alt=""></button>
+  <button class="ib" data-k="Space" aria-label="Drop"><img class="up" src="art/ui/drop_up.webp" alt=""><img class="dnim" src="art/ui/drop_dn.webp" alt=""></button>
   <i class="padgap"></i>
-  <button class="btn" data-k="KeyX">Spin</button>
-  <button class="btn alt arr" data-k="ArrowRight" data-hold aria-label="Right"><svg viewBox="0 0 20 20" width="30" height="30" aria-hidden="true"><path d="M5 3l11 7-11 7z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>
+  <button class="ib" data-k="KeyX" aria-label="Spin"><img class="up" src="art/ui/spin_up.webp" alt=""><img class="dnim" src="art/ui/spin_dn.webp" alt=""></button>
+  <button class="ib" data-k="ArrowRight" data-hold aria-label="Right"><img class="up" src="art/ui/right_up.webp" alt=""><img class="dnim" src="art/ui/right_dn.webp" alt=""></button>
 </div>
 
 <style>
@@ -137,10 +146,10 @@ body:not(.playing) .pad{display:none!important}
 <div id="ov">
   <div class="card" id="cardStart">
     <h1 style="margin:0"><img src="art/logo.webp" fetchpriority="high" alt="SQUASHD" style="display:block;width:100%;max-width:440px;height:auto;margin:-6px auto 0"></h1>
-    <button class="btn big-btn" id="play" style="margin-top:22px">PLAY</button>
-    <div><button class="credlink" id="credits">SHOUTOUTS</button></div>
+    <button class="ib artbtn" id="play" aria-label="Play"><img class="up" src="art/ui/play_up.webp" alt=""><img class="dnim" src="art/ui/play_dn.webp" alt=""><span class="ld">LOADING…</span></button>
+    <button class="ib artbtn" id="credits" aria-label="Shoutouts"><img class="up" src="art/ui/shout_up.webp" alt=""><img class="dnim" src="art/ui/shout_dn.webp" alt=""></button>
   </div>
-  <div class="card" id="cardCredits" hidden><img class="plogo" src="art/logo_word.webp" alt="SQUASHD!"><dl class="crd"><dt>Made by</dt><dd>GEAUX</dd><dt>Nibbles art by</dt><dd>Fordenad · Lonely Lily Studios</dd><dt>Nibble This</dt><dd>CD</dd><dt>Music</dt><dd>“Gameotoon” by SlimeyFox</dd></dl><h3 class="crh">The Cast</h3><div class="cast1"><button class="cnav" id="cPrev" aria-label="Previous">‹</button><div class="cshow" id="cShow"><img id="cImg" alt=""><div class="cname"><b id="cName"></b><span id="cNum"></span></div><small id="cOwn"></small></div><button class="cnav" id="cNext" aria-label="Next">›</button></div><div class="cdots" id="cDots"></div><button class="btn" id="credBack">Back</button></div>
+  <div class="card" id="cardCredits" hidden><img class="plogo" src="art/logo_word.webp" alt="SQUASHD!"><dl class="crd"><dt>Made by</dt><dd>GEAUX</dd><dt>Nibbles art by</dt><dd>Fordenad · Lonely Lily Studios</dd><dt>Nibble This</dt><dd>CD</dd><dt>Music</dt><dd>“Gameotoon” by SlimeyFox</dd></dl><h3 class="crh">The Cast</h3><div class="cast1"><button class="cnav" id="cPrev" aria-label="Previous">‹</button><div class="cshow" id="cShow"><img id="cImg" alt=""><div class="cname"><b id="cName"></b><span id="cNum"></span></div><small id="cOwn"></small></div><button class="cnav" id="cNext" aria-label="Next">›</button></div><div class="cdots" id="cDots"></div><button class="ib artbtn" id="credBack" aria-label="Back"><img class="up" src="art/ui/back_up.webp" alt=""><img class="dnim" src="art/ui/back_dn.webp" alt=""></button></div>
   <div class="card" id="cardPause" hidden><img class="plogo" src="art/logo_word.webp" alt="SQUASHD!"><div class="big ptag">Paused</div><div class="row"><button class="btn bounce" id="resume" aria-label="Resume"><span aria-hidden="true"><i style="animation-delay:0.00s">R</i><i style="animation-delay:0.07s">E</i><i style="animation-delay:0.14s">S</i><i style="animation-delay:0.21s">U</i><i style="animation-delay:0.28s">M</i><i style="animation-delay:0.35s">E</i></span></button><button class="btn alt" id="restart1">New Game</button></div></div>
   <div class="bstage" id="cardBadge" hidden><div class="bglow"></div><div class="coin" id="bCoin"><img class="f" alt=""><img class="k" alt=""></div><div class="bspark" id="bSpark"></div><div class="btxt"><small>Badge</small><h2 id="bName"></h2><p id="bWhat"></p></div><button class="btn" id="bNext">Next</button></div>
   <div class="card" id="cardOver" hidden><div class="heads"><img src="art/gecko/face_over.webp" alt="" style="flex-grow:2.094"><img src="art/bear/face_over.webp" alt="" style="flex-grow:1.753"><img src="art/gnome/face_over.webp" alt="" style="flex-grow:1.718"><img src="art/raccoon/face_over.webp" alt="" style="flex-grow:1.933"><img src="art/wolf/face_over.webp" alt="" style="flex-grow:1.757"><img src="art/beaver/face_over.webp" alt="" style="flex-grow:1.843"><img src="art/cock/face_over.webp" alt="" style="flex-grow:1.595"></div><h2 class="gotsq" aria-label="You got SQUASHD!"><small>you got</small><img class="lw" src="art/logo_word.webp" alt=""></h2><div class="big" id="fScore">0</div><div class="hi"><span>High score</span><b id="fBest">0</b></div><div class="strip"><div><span>Level</span><b id="fLevel">1</b></div><div><span>Lines</span><b id="fLines">0</b></div><div><span>Noggins</span><b id="fSq">0</b></div><div><span>Bandits</span><b id="fGc">0</b></div></div><button class="btn bounce" id="again" aria-label="New Game"><span aria-hidden="true"><i style="animation-delay:0.00s">N</i><i style="animation-delay:0.07s">E</i><i style="animation-delay:0.14s">W</i><i style="animation-delay:0.21s">&nbsp;</i><i style="animation-delay:0.28s">G</i><i style="animation-delay:0.35s">A</i><i style="animation-delay:0.42s">M</i><i style="animation-delay:0.49s">E</i></span></button></div>
@@ -406,12 +415,12 @@ const cv=$('cv'),cx=cv.getContext('2d');let W,H,dpr,Lc,bx,by,land;const card={};
 const padOn=!inM&&matchMedia('(pointer:coarse)').matches;document.body.classList.toggle('on',padOn);document.body.classList.toggle('machine',inM);
 function layout(){W=innerWidth;H=innerHeight;dpr=Math.min(2,devicePixelRatio||1);cv.width=W*dpr;cv.height=H*dpr;
  /* pick whichever layout gives the bigger board: stats beside it (wide screens) or above it (tall screens) */
- {const avW=W-(padOn?104:0),side=Math.floor(Math.min((H-40)/20,(avW-2*(110+34))/10)),top=Math.floor(Math.min((H-14-56-14-(padOn?86:18)-22)/20,(W-34)/10));land=side>top}
+ {const avW=W-(padOn?104:0),side=Math.floor(Math.min((H-40)/20,(avW-2*(110+34))/10)),top=Math.floor(Math.min((H-14-56-14-(padOn?112:18)-22)/20,(W-34)/10));land=side>top}
  if(land){const avW=W-(padOn?104:0);Lc=Math.floor(Math.min((H-40)/20,(avW-2*(110+34))/10));bx=Math.round((avW-Lc*10)/2);by=Math.round((H-Lc*20)/2);
   const col=Math.max(110,Math.min(210,bx-36)),lx=bx-col-22,rx=bx+Lc*10+22;
   card.bar=null;card.score=card.level=card.lines=card.nog=card.ghost=null;card.panel={x:lx,y:by-6,w:col,h:Lc*20+12};
   card.next={x:rx,y:by-6,w:col,h:Lc*20+12,n:3}}
- else{const tp=14,hh=56,gap=14,bot=padOn?86:18;Lc=Math.floor(Math.min((H-tp-hh-gap-bot-22)/20,(W-34)/10));const bw=Lc*10;bx=Math.round((W-bw)/2);
+ else{const tp=14,hh=56,gap=14,bot=padOn?112:18;Lc=Math.floor(Math.min((H-tp-hh-gap-bot-22)/20,(W-34)/10));const bw=Lc*10;bx=Math.round((W-bw)/2);
   const total=hh+gap+12+Lc*20,top0=Math.round(tp+Math.max(0,(H-tp-bot-total)/2));by=top0+hh+gap+12;
   card.bar={x:bx-8,y:top0,w:bw+16,h:hh};card.score=card.level=card.lines=card.next=card.ghost=card.nog=card.panel=null}}
 function rr(x,y,w,h,r,fill,lw=3,rim=0){cx.beginPath();cx.roundRect(x,y,w,h,r);if(rim){cx.lineWidth=lw+rim*2;cx.strokeStyle='#fff';cx.stroke()}cx.fillStyle=fill;cx.fill();cx.lineWidth=lw;cx.strokeStyle=INK;cx.stroke()}
@@ -548,8 +557,8 @@ function onKey(code,down){if(down&&held[code])return;held[code]=down;if(!down)re
 const KEYS=new Set(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Space']);
 addEventListener('keydown',e=>{if(KEYS.has(e.code))e.preventDefault();if(!e.repeat)onKey(e.code,1)});addEventListener('keyup',e=>onKey(e.code,0));
 for(const b of document.querySelectorAll('[data-k]')){const k=b.dataset.k,hold='hold' in b.dataset;
- b.addEventListener('pointerdown',e=>{e.preventDefault();b.classList.add('dn');onKey(k,1);if(hold)b.setPointerCapture(e.pointerId);else onKey(k,0)});
- const up=()=>{b.classList.remove('dn');if(hold)onKey(k,0)};for(const ev of['pointerup','pointercancel','lostpointercapture'])b.addEventListener(ev,up);
+ b.addEventListener('pointerdown',e=>{e.preventDefault();b.classList.add('dn');b._t=performance.now();onKey(k,1);if(hold)b.setPointerCapture(e.pointerId);else onKey(k,0)});
+ const up=()=>{setTimeout(()=>b.classList.remove('dn'),Math.max(0,90-(performance.now()-(b._t||0))));if(hold)onKey(k,0)};for(const ev of['pointerup','pointercancel','lostpointercapture'])b.addEventListener(ev,up);
  b.addEventListener('contextmenu',e=>e.preventDefault())}
 let tp=null;
 cv.addEventListener('pointerdown',e=>{initAudio();if(!started||over||paused)return;tp={x:e.clientX,y:e.clientY,sx:e.clientX,sy:e.clientY,t:performance.now(),moved:0};cv.setPointerCapture(e.pointerId)});
@@ -618,11 +627,13 @@ function $(id){return document.getElementById(id)}
 function fitStrip(){{const e=$('fScore');e.style.fontSize='';let fs=parseFloat(getComputedStyle(e).fontSize);const mw=e.parentElement.clientWidth-60;while(e.offsetWidth>mw&&fs>24){fs-=2;e.style.fontSize=fs+'px'}}const fit=el=>{el.style.fontSize='';let fs=parseFloat(getComputedStyle(el).fontSize);const box=el.parentElement.clientWidth-6;while(el.scrollWidth>box&&fs>8){fs-=.5;el.style.fontSize=fs+'px'}return fs};
  /* labels shrink together so they match; each number shrinks on its own (only a huge high score ever needs to) */
  const ls=[...document.querySelectorAll('.strip span')];const m=Math.min(...ls.map(fit));for(const el of ls)el.style.fontSize=m+'px';for(const el of document.querySelectorAll('.strip b'))fit(el)}
-function showOv(id){$('ov').hidden=!id;for(const c of['cardStart','cardPause','cardOver','cardCredits','cardBadge'])$(c).hidden=c!==id;if(id)$(id).querySelector('.btn').focus({preventScroll:true})}
+function showOv(id){$('ov').hidden=!id;for(const c of['cardStart','cardPause','cardOver','cardCredits','cardBadge'])$(c).hidden=c!==id;if(id){const f=$(id).querySelector('.btn,.artbtn');f&&f.focus({preventScroll:true})}}
 function buildCast(){if(!$('cast'))return;$('cast').innerHTML=PIECES.map(t=>`<canvas data-t="${t}" width="120" height="120"></canvas>`).join('')+'<canvas data-t="G" width="120" height="120"></canvas>';
  const sts=['look','laugh','worry','grump','look','surprise','laugh'];let i=0;
  for(const c of $('cast').querySelectorAll('canvas')){if(c.dataset.t==='G'){spook(c.getContext('2d'),60,60,84);continue}const d=TYPES[c.dataset.t],g=c.getContext('2d'),xs=d.c.map(a=>a[0]),ys=d.c.map(a=>a[1]),x0=Math.min(...xs),y0=Math.min(...ys),cw=Math.max(...xs)-x0+1,ch=Math.max(...ys)-y0+1,k=Math.min(108/cw,108/ch,52);
   const ox=(120-cw*k)/2,oy=(120-ch*k)/2;if(drawArt(g,c.dataset.t,ox-x0*k,oy-y0*k,0,k)){i++;continue}critter(g,d.c.map(([a,b])=>[ox+(a-x0+.5)*k,oy+(b-y0+.5)*k]),d.segs,0,d.col,k,{st:sts[i++],lx:.3,ly:-.6},{ball:d.ball,skin:skinImg[c.dataset.t]&&SKIN[c.dataset.t],img:skinImg[c.dataset.t]})}}
+for(const b of document.querySelectorAll('.artbtn')){b.addEventListener('pointerdown',()=>{if(b.disabled)return;b.classList.add('dn');b._t=performance.now()});
+ const up=()=>setTimeout(()=>b.classList.remove('dn'),Math.max(0,90-(performance.now()-(b._t||0))));for(const ev of['pointerup','pointercancel','pointerleave'])b.addEventListener(ev,up)}
 $('play').onclick=start;$('credits').onclick=()=>{castGo(0);showOv('cardCredits')};$('credBack').onclick=()=>showOv('cardStart');
 /* credits: the cast, one real Nibble at a time (arrows, dots or swipe) */
 const CAST=[{"id": "5487", "n": "WOLF", "o": "Old Burnt Turn Slick"}, {"id": "3129", "n": "BEAR", "o": "Cleeroy"}, {"id": "2650", "n": "GECKO", "o": "Charles"}, {"id": "6977", "n": "GNOME", "o": "Host"}, {"id": "5707", "n": "RACCOON", "o": "CD"}, {"id": "8819", "n": "BEAVER", "o": "Dareu2"}, {"id": "3127", "n": "COCK", "o": "Bagel"}, {"id": "3415", "n": "GHOST", "o": "Mr.BuiltInThe80s"}];let castI=0;for(const c of CAST){const im=trk(new Image());im.src='art/cast/'+c.id+'.webp'}
@@ -634,11 +645,11 @@ $('again').onclick=()=>{if(canNew)start()};$('resume').onclick=()=>setPause(0);$
 if(!padOn&&$('how'))$('how').textContent='← → move · ↑ or X spin · Z spin back · ↓ speed up · Space drop · P pause · M sound';
 grid=[...Array(ROWS)].map(()=>Array(COLS).fill(null));groups=[];
 buildCast();layout();addEventListener('resize',layout);
-{const pb=$('play');pb.disabled=true;pb.textContent='LOADING\u2026';
+{const pb=$('play');pb.disabled=true;
  /* end-card pictures too, so Game Over is ready the moment it's needed */
- for(const im of document.querySelectorAll('#cardOver img'))if(!im.complete)LOADS.push(new Promise(r=>{im.addEventListener('load',r,{once:true});im.addEventListener('error',r,{once:true})}));
+ for(const im of document.querySelectorAll('#cardOver img,.pad img,.artbtn img'))if(!im.complete)LOADS.push(new Promise(r=>{im.addEventListener('load',r,{once:true});im.addEventListener('error',r,{once:true})}));
  const fonts=document.fonts?Promise.all([document.fonts.load('20px Frankys'),document.fonts.load('20px LilitaE')]).catch(()=>{}):Promise.resolve();
- Promise.race([Promise.all([...LOADS,fonts]),new Promise(r=>setTimeout(r,20000))]).then(()=>{READY=true;buildCast();pb.disabled=false;pb.textContent='PLAY'})}document.fonts&&document.fonts.ready.then(buildCast);
+ Promise.race([Promise.all([...LOADS,fonts]),new Promise(r=>setTimeout(r,20000))]).then(()=>{READY=true;buildCast();pb.disabled=false})}document.fonts&&document.fonts.ready.then(buildCast);
 requestAnimationFrame(tick);
 }
 </script>
