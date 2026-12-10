@@ -7,7 +7,7 @@
 - The art is the real Nibble art (art/), from ChatGPT sheets GEAUX makes; never draw Nibbles from imagination. Nothing that isn't final art may ever show: PLAY stays "LOADING…" until every picture and font has loaded (trk() wraps every new Image).
 - Fonts: Frankys for big text (numbers, buttons, titles), Lilita One (embedded as LilitaE) for small labels.
 - Noggins (GEAUX, Dec 10) = Nibbles whose head is zapped by a line clear, +25 each ("NOGGIN!" / "NOGGINS! ×2"); landing on a head only squashes the face, it does not score. The code still says squishes.
-- Inside the arcade, the machine owns pause, sound/music and controls; the game has no pause or mute buttons of its own. Pad: stick = arrows (up spins), A = Space (Drop), B = KeyZ (spin back).
+- Inside the arcade, the machine owns pause, sound/music and controls; the game has no pause or mute buttons of its own. Pad (GEAUX, Dec 10): stick = arrows, A = spin (KeyX), B = instant drop (Space). He sets these on the arcade row himself.
 - The Ghost power-up is called "the Bandit" to players (GEAUX, Dec 10): "Bandit next!", "Bandit combo!", "Bandit combos" on the end card. Ghost #3415's animation frames are art/ghost/{float,ready,boo,poof}0-5.webp (cut from his 4 sheets; _o = outlined, for the meter).
 - Words: "squashed" = a piece lands on a head (face reaction only). "Zapped" = disappears in a line clear. The Ghost meter counts cleared lines with at least one head (25 to call the Ghost; GEAUX halved it from 50 on Dec 10).
 - Never say "pond" in anything we write (Franky's language); say the Nibbles leaderboard.
