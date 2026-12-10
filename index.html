@@ -330,7 +330,7 @@ function finishClear(){const rows=clearing.rows;rebuild(c=>rows.includes(c.y),c=
 function gameOver(){if(over)return;over=1;overT=0;cur=null;canNew=0;sfx('over');haptic([120,60,200]);
  if(score>best){best=score;try{localStorage.setItem('squashd-best',best)}catch(e){}}
  save.squashed+=squishes;save.bestLevel=Math.max(save.bestLevel,level);
- nt({type:'score',score});nt({type:'stat',id:'squashed',value:save.squashed,label:'Heads squashed'});post({type:'nibbles-save',data:save});
+ nt({type:'score',score});nt({type:'stat',id:'squashed',value:save.squashed,label:'Noggins'});post({type:'nibbles-save',data:save});
  $('fScore').textContent=score.toLocaleString();$('fLevel').textContent=level;$('fLines').textContent=lines;$('fBest').textContent=best.toLocaleString();$('fSq').textContent=squishes;$('fGc').textContent=gcombos;
  ovTimer=setTimeout(()=>{showOv('cardOver');fitStrip();setTimeout(()=>canNew=1,700)},1100)}
 function badge(id){if(!badges[id]){badges[id]=1;nt({type:'badge',id})}}
@@ -558,7 +558,12 @@ addEventListener('message',e=>{const d=e.data;if(!d||typeof d!=='object')return;
  else if(d.type==='nibbles-settings'){if(typeof d.sound==='number')vol=d.sound;if(typeof d.music==='number')musicVol=d.music;muted=!!d.mute;vib=d.vibrate!==false}
  else if(d.type==='nibbles-closing'){if(started&&!over&&score>0)post({type:'nibbles-event',ev:{type:'score',score}})}
  else if(d.type==='nibbles-inventory'){if(d.save&&typeof d.save==='object')save={squashed:+d.save.squashed||0,bestLevel:+d.save.bestLevel||0};if(d.best>best)best=d.best}});
-if(inM)try{parent.postMessage({type:'nibbles-pad-ready'},'*')}catch(e){}
+if(inM)try{parent.postMessage({type:'nibbles-pad-ready'},'*');
+ /* the game sheet: how SQUASHD explains itself in the arcade */
+ parent.postMessage({type:'nibbles-sheet',sheet:{about:'Stack falling Nibbles into full lines. Each piece is a real Nibble bent into the shape.',
+  play:['Move and spin each falling Nibble to fill whole rows; full rows clear.','Clear a row with a Nibble\'s head in it for a NOGGIN (+25).','Clear lines with heads to fill the Bandit meter; at 25 he drops in next.','Drop the Bandit to BOO the 3x3 around him away; the gap closes up and can clear more lines.','Clear 4 lines at once for a SQUASHD!'],
+  win:'Score as high as you can before the stack reaches the top.',
+  controls:{phone:'stick',move:'Move / spin',a:'Drop',b:'Spin back'},needs:['scores','items','saves','haptics']}},'https://www.nibblethis.wtf')}catch(e){}
 /* ---------- overlays & boot ---------- */
 function $(id){return document.getElementById(id)}
 /* shrink any stat label or number that doesn't fit its box */
