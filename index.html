@@ -77,6 +77,24 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);font:16px/1.
 #cardPause .ptag{display:inline-block;background:var(--yel);border:4px solid var(--ink);box-shadow:0 0 0 5px #fff;border-radius:22px;padding:8px 26px 6px;margin:4px 0 20px;font-size:44px;color:#fff;-webkit-text-stroke:2.5px var(--ink);paint-order:stroke fill;text-shadow:0 5px 0 var(--ink)}
 #resume{color:#fff;-webkit-text-stroke:1.2px var(--ink);paint-order:stroke fill;text-shadow:0 2px 0 var(--ink),0 3px 0 var(--ink)}
 #cardPause .row .btn{min-width:150px}
+#cardStart .credlink{margin-top:16px;background:none;border:0;padding:8px 14px;font:20px/1 var(--small);letter-spacing:.06em;color:var(--ink);cursor:pointer}
+#cardCredits{max-height:calc(100vh - 24px);overflow:auto;padding-top:18px;padding-bottom:18px}
+#cardCredits .plogo{display:block;width:52%;max-width:240px;margin:0 auto 14px}
+#cardCredits .shtitle{font:36px/1 var(--display);letter-spacing:.04em;margin:2px 0 12px;color:var(--yel);-webkit-text-stroke:2.5px var(--ink);paint-order:stroke fill;text-shadow:0 4px 0 var(--ink);text-transform:uppercase}
+.crd{display:grid;grid-template-columns:auto 1fr;gap:3px 10px;text-align:left;margin:0 auto 16px;max-width:380px;align-items:baseline}
+.crd dt{font:11px/1.3 var(--small);letter-spacing:.05em;text-transform:uppercase;opacity:.7;text-align:right}
+.crd dd{margin:0;font:14px/1.3 var(--small);letter-spacing:.01em;color:var(--ink)}
+.crh{font:26px/1 var(--small);letter-spacing:.06em;text-transform:uppercase;margin:6px 0 10px;color:var(--ink)}
+.cast1{display:flex;align-items:center;justify-content:center;gap:10px;margin:0 0 8px}
+.cshow{background:#fff;border:3px solid var(--ink);border-radius:18px;padding:10px 10px 12px;width:min(62vw,230px);touch-action:pan-y;user-select:none}
+.cshow img{display:block;width:100%;aspect-ratio:1;border-radius:12px;border:3px solid var(--ink);box-sizing:border-box}
+.cname{margin-top:8px;font:22px/1.1 var(--small);letter-spacing:.03em;color:var(--ink)}
+.cname b{display:block}.cname span{display:block;margin-top:2px;font-size:14px;opacity:.65;letter-spacing:.02em}
+.cshow small{display:block;margin-top:4px;font:16px/1.2 var(--small);color:var(--ink);overflow-wrap:anywhere}
+.cnav{flex:none;width:44px;height:44px;border-radius:50%;border:3px solid var(--ink);background:var(--yel);font:30px/1 var(--small);color:var(--ink);cursor:pointer;padding:0 0 4px;box-shadow:0 0 0 3px #fff}
+.cdots{display:flex;justify-content:center;gap:6px;margin:0 0 16px}
+.cdots i{width:9px;height:9px;border-radius:50%;border:2px solid var(--ink);background:#fff}
+.cdots i.on{background:var(--ink)}
 #again{color:#fff;-webkit-text-stroke:1.2px var(--ink);paint-order:stroke fill;text-shadow:0 2px 0 var(--ink),0 3px 0 var(--ink)}
 .bounce i{display:inline-block;font-style:normal;animation:hop 1.4s ease-in-out infinite}
 @keyframes hop{0%,60%,100%{transform:translateY(0)}20%{transform:translateY(-5px) rotate(-4deg)}40%{transform:translateY(1px)}}
@@ -92,7 +110,9 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);font:16px/1.
   <div class="card" id="cardStart">
     <h1 style="margin:0"><img src="art/logo.webp" fetchpriority="high" alt="SQUASHD" style="display:block;width:100%;max-width:440px;height:auto;margin:-6px auto 0"></h1>
     <button class="btn big-btn" id="play" style="margin-top:22px">PLAY</button>
+    <div><button class="credlink" id="credits">SHOUTOUTS</button></div>
   </div>
+  <div class="card" id="cardCredits" hidden><img class="plogo" src="art/logo_word.webp" alt="SQUASHD!"><dl class="crd"><dt>Made by</dt><dd>GEAUX</dd><dt>Nibbles art by</dt><dd>Fordenad · Lonely Lily Studios</dd><dt>Nibble This</dt><dd>CD</dd><dt>Music</dt><dd>“Gameotoon” by SlimeyFox</dd></dl><h3 class="crh">The Cast</h3><div class="cast1"><button class="cnav" id="cPrev" aria-label="Previous">‹</button><div class="cshow" id="cShow"><img id="cImg" alt=""><div class="cname"><b id="cName"></b><span id="cNum"></span></div><small id="cOwn"></small></div><button class="cnav" id="cNext" aria-label="Next">›</button></div><div class="cdots" id="cDots"></div><button class="btn" id="credBack">Back</button></div>
   <div class="card" id="cardPause" hidden><img class="plogo" src="art/logo_word.webp" alt="SQUASHD!"><div class="big ptag">Paused</div><div class="row"><button class="btn bounce" id="resume" aria-label="Resume"><span aria-hidden="true"><i style="animation-delay:0.00s">R</i><i style="animation-delay:0.07s">E</i><i style="animation-delay:0.14s">S</i><i style="animation-delay:0.21s">U</i><i style="animation-delay:0.28s">M</i><i style="animation-delay:0.35s">E</i></span></button><button class="btn alt" id="restart1">New Game</button></div></div>
   <div class="card" id="cardOver" hidden><div class="heads"><img src="art/gecko/face_over.webp" alt="" style="flex-grow:2.094"><img src="art/bear/face_over.webp" alt="" style="flex-grow:1.753"><img src="art/gnome/face_over.webp" alt="" style="flex-grow:1.718"><img src="art/raccoon/face_over.webp" alt="" style="flex-grow:1.933"><img src="art/wolf/face_over.webp" alt="" style="flex-grow:1.757"><img src="art/beaver/face_over.webp" alt="" style="flex-grow:1.843"><img src="art/cock/face_over.webp" alt="" style="flex-grow:1.595"></div><h2 class="gotsq" aria-label="You got SQUASHD!"><small>you got</small><img class="lw" src="art/logo_word.webp" alt=""></h2><div class="big" id="fScore">0</div><div class="hi"><span>High score</span><b id="fBest">0</b></div><div class="strip"><div><span>Level</span><b id="fLevel">1</b></div><div><span>Lines</span><b id="fLines">0</b></div><div><span>Noggins</span><b id="fSq">0</b></div><div><span>Bandits</span><b id="fGc">0</b></div></div><button class="btn bounce" id="again" aria-label="New Game"><span aria-hidden="true"><i style="animation-delay:0.00s">N</i><i style="animation-delay:0.07s">E</i><i style="animation-delay:0.14s">W</i><i style="animation-delay:0.21s">&nbsp;</i><i style="animation-delay:0.28s">G</i><i style="animation-delay:0.35s">A</i><i style="animation-delay:0.42s">M</i><i style="animation-delay:0.49s">E</i></span></button></div>
 </div>
@@ -138,7 +158,7 @@ const CALL=['','','Double!','Triple!','SQUASHD!'];
    turning with the piece. Cut-up leftovers still use the drawn critters until their art exists. */
 const ART={},artImg={},PART={},partImg={};
 /* Wolf #5487 (obts) is the Z piece: his whole pose. PART marks the pieces whose head is block 0. */
-/* Bear #3129 (Cleeroy) is the O piece: a cannonball tuck. Lizard #2650 (Charles) is the I piece, lying flat. Gnome #6977 (Host) is the T piece: ta-da, arms out beside his head. Beaver #8819 (Dareu2) is the J piece, propped up on her elbows. Raccoon #5707 (CD) is the S piece, draped over a step. Rooster #3127 (Bagel) is the L piece, standing tall with his tail out (so L spawns standing up). */
+/* Bear #3129 (Cleeroy) is the O piece: a cannonball tuck. Gecko #2650 (Charles) is the I piece, lying flat. Gnome #6977 (Host) is the T piece: ta-da, arms out beside his head. Beaver #8819 (Dareu2) is the J piece, propped up on her elbows. Raccoon #5707 (CD) is the S piece, draped over a step. Cock #3127 (Bagel) is the L piece, standing tall with his tail out (so L spawns standing up). */
 for(const[t,d]of[['Z','wolf'],['O','bear'],['I','gecko'],['T','gnome'],['J','beaver'],['S','raccoon'],['L','cock']]){ART[t]=`art/${d}/${t}.webp`;PART[t]=1}
 /* Faces: the expression head is drawn exactly over the head in the full pose (same size and spot, measured from the art),
    after erasing the original head, so only the expression changes, whichever tiles the head covers. Trait eyes never change. */
@@ -540,12 +560,19 @@ function $(id){return document.getElementById(id)}
 function fitStrip(){const fit=el=>{el.style.fontSize='';let fs=parseFloat(getComputedStyle(el).fontSize);const box=el.parentElement.clientWidth-6;while(el.scrollWidth>box&&fs>8){fs-=.5;el.style.fontSize=fs+'px'}return fs};
  /* labels shrink together so they match; each number shrinks on its own (only a huge high score ever needs to) */
  const ls=[...document.querySelectorAll('.strip span')];const m=Math.min(...ls.map(fit));for(const el of ls)el.style.fontSize=m+'px';for(const el of document.querySelectorAll('.strip b'))fit(el)}
-function showOv(id){$('ov').hidden=!id;for(const c of['cardStart','cardPause','cardOver'])$(c).hidden=c!==id;if(id)$(id).querySelector('.btn').focus({preventScroll:true})}
+function showOv(id){$('ov').hidden=!id;for(const c of['cardStart','cardPause','cardOver','cardCredits'])$(c).hidden=c!==id;if(id)$(id).querySelector('.btn').focus({preventScroll:true})}
 function buildCast(){if(!$('cast'))return;$('cast').innerHTML=PIECES.map(t=>`<canvas data-t="${t}" width="120" height="120"></canvas>`).join('')+'<canvas data-t="G" width="120" height="120"></canvas>';
  const sts=['look','laugh','worry','grump','look','surprise','laugh'];let i=0;
  for(const c of $('cast').querySelectorAll('canvas')){if(c.dataset.t==='G'){spook(c.getContext('2d'),60,60,84);continue}const d=TYPES[c.dataset.t],g=c.getContext('2d'),xs=d.c.map(a=>a[0]),ys=d.c.map(a=>a[1]),x0=Math.min(...xs),y0=Math.min(...ys),cw=Math.max(...xs)-x0+1,ch=Math.max(...ys)-y0+1,k=Math.min(108/cw,108/ch,52);
   const ox=(120-cw*k)/2,oy=(120-ch*k)/2;if(drawArt(g,c.dataset.t,ox-x0*k,oy-y0*k,0,k)){i++;continue}critter(g,d.c.map(([a,b])=>[ox+(a-x0+.5)*k,oy+(b-y0+.5)*k]),d.segs,0,d.col,k,{st:sts[i++],lx:.3,ly:-.6},{ball:d.ball,skin:skinImg[c.dataset.t]&&SKIN[c.dataset.t],img:skinImg[c.dataset.t]})}}
-$('play').onclick=start;$('again').onclick=()=>{if(canNew)start()};$('resume').onclick=()=>setPause(0);$('restart1').onclick=start;
+$('play').onclick=start;$('credits').onclick=()=>{castGo(0);showOv('cardCredits')};$('credBack').onclick=()=>showOv('cardStart');
+/* credits: the cast, one real Nibble at a time (arrows, dots or swipe) */
+const CAST=[{"id": "2650", "n": "GECKO", "o": "Charles"}, {"id": "3129", "n": "BEAR", "o": "Cleeroy"}, {"id": "6977", "n": "GNOME", "o": "Host"}, {"id": "5707", "n": "RACCOON", "o": "CD"}, {"id": "5487", "n": "WOLF", "o": "obts"}, {"id": "8819", "n": "BEAVER", "o": "Dareu2"}, {"id": "3127", "n": "COCK", "o": "Bagel"}, {"id": "3415", "n": "GHOST", "o": "Mr.BuiltInThe80s"}];let castI=0;for(const c of CAST){const im=trk(new Image());im.src='art/cast/'+c.id+'.webp'}
+$('cDots').innerHTML=CAST.map(()=>'<i></i>').join('');
+function castGo(i){castI=(i+CAST.length)%CAST.length;const c=CAST[castI];$('cImg').src='art/cast/'+c.id+'.webp';$('cName').textContent=c.n;$('cNum').textContent='#'+c.id;$('cOwn').textContent=c.o;[...$('cDots').children].forEach((d,k)=>d.classList.toggle('on',k===castI))}
+$('cPrev').onclick=()=>castGo(castI-1);$('cNext').onclick=()=>castGo(castI+1);
+{let sx=null;$('cShow').addEventListener('pointerdown',e=>sx=e.clientX);$('cShow').addEventListener('pointerup',e=>{if(sx!==null&&Math.abs(e.clientX-sx)>30)castGo(castI+(e.clientX<sx?1:-1));sx=null})}
+$('again').onclick=()=>{if(canNew)start()};$('resume').onclick=()=>setPause(0);$('restart1').onclick=start;
 if(!padOn&&$('how'))$('how').textContent='← → move · ↑ or X spin · Z spin back · ↓ speed up · Space drop · P pause · M sound';
 grid=[...Array(ROWS)].map(()=>Array(COLS).fill(null));groups=[];
 buildCast();layout();addEventListener('resize',layout);
