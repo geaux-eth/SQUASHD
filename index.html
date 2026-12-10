@@ -283,12 +283,12 @@ function addMeter(n){meter+=n;if(meter>=GHOST_EVERY){meter-=GHOST_EVERY;if(queue
 function checkLines(gh){const full=[];for(let y=0;y<ROWS;y++)if(grid[y].every(Boolean))full.push(y);
  if(full.length){let hz=0;const nog=new Set();for(const y of full){let any=0;for(let x=0;x<COLS;x++){if(isHead(grid[y][x].g,x,y)){any=1;nog.add(grid[y][x].g)}}hz+=any}addMeter(hz);
   /* noggins: each Nibble whose head is zapped by the clear (GEAUX, Dec 10: not for landing on a head) */
-  if(nog.size){const nh=nog.size;squishes+=nh;nogT=performance.now();score+=25*nh;const py=Math.max(1,full[0]-TOP-1.7);setTimeout(()=>pop((nh>1?'NOGGINS! \u00d7'+nh:'NOGGIN!')+' +'+25*nh,COLS/2,py,YEL,.75),250);if(squishes>=25)badge('squasher')}clearing={rows:full,t:0};combo++;const n=full.length;
+  if(nog.size){const nh=nog.size;squishes+=nh;nogT=performance.now();score+=25*nh;const py=Math.max(1,full[0]-TOP-1.7);setTimeout(()=>pop((nh>1?'NOGGINS! \u00d7'+nh:'NOGGIN!')+' +'+25*nh,COLS/2,py,YEL,.75),250);}clearing={rows:full,t:0,gh};combo++;const n=full.length;
   for(const y of full)for(let x=0;x<COLS;x++)burst(x,y,grid[y][x].g.col);
   if(CALL[n])pop(CALL[n],COLS/2,full[0]-TOP-.3,n==4?YEL:CREAM,n==4?1.5:1.1);if(gh){const fy=full[0]-TOP-2.2;setTimeout(()=>{pop('Bandit combo!',COLS/2,fy,'#DDE0FF',1.15);sfx('boo')},450)}else if(combo>0)pop('Combo ×'+(combo+1),COLS/2,full[0]-TOP+1.1,CREAM,.75);
   sfx(n==4?'four':'clear');haptic(n==4?[60,40,60,40,120]:[40]);shake=n==4?13:5;
-  const lp=([0,100,300,500,800][n]+Math.max(0,combo)*50)*level*(gh?2:1);score+=lp;if(gh){gcombos++;pop('×2  +'+lp.toLocaleString(),COLS/2,full[0]-TOP+1.1,YEL,.8);badge('ghost-combo')}
-  badge('first-clear');if(n==2)badge('double');if(n==3)badge('triple');if(n==4)badge('squashd');return 1}return 0}
+  const lp=([0,100,300,500,800][n]+Math.max(0,combo)*50)*level*(gh?2:1);score+=lp;if(gh){gcombos++;pop('×2  +'+lp.toLocaleString(),COLS/2,full[0]-TOP+1.1,YEL,.8)}
+  return 1}return 0}
 let canHold=1;
 /* Line clear: every body touching a cleared row loses those cells. What's left splits into
    connected bits, and each bit becomes its own whole critter: it keeps its head, or grows a new one. */
@@ -306,11 +306,11 @@ function rebuild(gone,shiftOf){const ng=[];
 function boo(){const gx=cur.x,gy=cur.y,set=new Set();
  for(let y=gy-1;y<=gy+1;y++)for(let x=gx-1;x<=gx+1;x++)if(x>=0&&x<COLS&&y>=0&&y<ROWS&&grid[y][x])set.add(x+','+y);
  booing={set,t:0,x:gx,y:gy};cur=null;const n=set.size,pts=n*20*level;score+=pts;pop('BOO!',gx+.5,gy-TOP-.6,'#DDE0FF',1.4);if(n)pop('+'+pts,gx+.5,gy-TOP+.8,CREAM,.75);
- for(const k of set){const[x,y]=k.split(',').map(Number);burst(x,y,'#F2F3FF')}sfx('boo');haptic([50,30,90]);shake=7;badge('boo')}
+ for(const k of set){const[x,y]=k.split(',').map(Number);burst(x,y,'#F2F3FF')}sfx('boo');haptic([50,30,90]);shake=7}
 function finishBoo(){const set=booing.set,bx0=booing.x;/* the 3 columns under the Ghost close up: every cell in them drops straight down until nothing is under it but floor or other critters; bodies that straddle the edge split into whole critters */
  const drop={};for(let x=bx0-1;x<=bx0+1;x++){if(x<0||x>=COLS)continue;let t=ROWS-1;for(let y=ROWS-1;y>=0;y--)if(grid[y][x]&&!set.has(x+','+y)){drop[x+','+y]=t-y;t--}}
  gOut={x:booing.x,y:booing.y,t0:performance.now()};rebuild(c=>set.has(c.x+','+c.y),c=>drop[c.x+','+c.y]||0);booing=null;sfx('lock');
- if(!groups.length&&set.size){const b=800*level;score+=b;pop('All Clear!',COLS/2,8,YEL,1.6);pop('+'+b.toLocaleString(),COLS/2,9.6,CREAM,.9);flashT=1;sfx('four');badge('all-clear')}
+ if(!groups.length&&set.size){const b=800*level;score+=b;pop('All Clear!',COLS/2,8,YEL,1.6);pop('+'+b.toLocaleString(),COLS/2,9.6,CREAM,.9);flashT=1;sfx('four');badge('all-clear');badge('genius')}
  if(!checkLines(1))spawn()}
 /* After a BOO, bodies above the hole fall into it as whole critters, and anything resting on them follows. */
 function settle(gx){const occ=(x,y,g)=>{const r=grid[y]&&grid[y][x];return r&&r.g!==g};
@@ -324,15 +324,17 @@ function settle(gx){const occ=(x,y,g)=>{const r=grid[y]&&grid[y][x];return r&&r.
  if(moved)sfx('lock')}
 function finishClear(){const rows=clearing.rows;rebuild(c=>rows.includes(c.y),c=>rows.filter(r=>r>c.y).length);
  lines+=rows.length;linesT=performance.now();laughT=.9;
- if(!groups.length){const b=[0,800,1200,1800,2000][rows.length]*level;score+=b;pop('All Clear!',COLS/2,8,YEL,1.6);pop('+'+b.toLocaleString(),COLS/2,9.6,CREAM,.9);flashT=1;shake=12;sfx('four');setTimeout(()=>sfx('level'),350);haptic([80,40,80,40,160]);badge('all-clear')}const nl=Math.min(MAX_LEVEL,1+Math.floor(lines/10));
- if(nl>level){level=nl;flashT=.8;pop(level>=MAX_LEVEL?'Top speed!':'Level '+level,COLS/2,9,YEL,1.3);sfx('level');nt({type:'level',level:'level-'+level});for(const b of[5,10,15,20])if(level>=b)badge('level-'+b)}
- if(score>=10000)badge('score-10k');if(score>=50000)badge('score-50k');clearing=null;spawn()}
-function gameOver(){if(over)return;over=1;overT=0;cur=null;canNew=0;sfx('over');haptic([120,60,200]);
+ if(!groups.length){const b=[0,800,1200,1800,2000][rows.length]*level;score+=b;pop('All Clear!',COLS/2,8,YEL,1.6);pop('+'+b.toLocaleString(),COLS/2,9.6,CREAM,.9);flashT=1;shake=12;sfx('four');setTimeout(()=>sfx('level'),350);haptic([80,40,80,40,160]);badge('all-clear');if(clearing.gh)badge('genius');badge('all-clear')}const nl=1+Math.floor(lines/10);
+ if(nl>level){level=nl;flashT=.8;pop(level===MAX_LEVEL?'Top speed!':'Level '+level,COLS/2,9,YEL,1.3);sfx('level');nt({type:'level',level:'level-'+level});if(level>=20)badge('level-20');if(level>=50)badge('level-50');checkScoreBadges()}
+ checkScoreBadges();clearing=null;spawn()}
+function gameOver(){if(over)return;checkScoreBadges();over=1;overT=0;cur=null;canNew=0;sfx('over');haptic([120,60,200]);
  if(score>best){best=score;try{localStorage.setItem('squashd-best',best)}catch(e){}}
  save.squashed+=squishes;save.bestLevel=Math.max(save.bestLevel,level);
  nt({type:'score',score});nt({type:'stat',id:'squashed',value:save.squashed,label:'Noggins'});post({type:'nibbles-save',data:save});
  $('fScore').textContent=score.toLocaleString();$('fLevel').textContent=level;$('fLines').textContent=lines;$('fBest').textContent=best.toLocaleString();$('fSq').textContent=squishes;$('fGc').textContent=gcombos;
  ovTimer=setTimeout(()=>{showOv('cardOver');fitStrip();setTimeout(()=>canNew=1,700)},1100)}
+/* the six badges (GEAUX, Dec 10): head-hunter, all-clear, genius, level-20, level-50, millionaire */
+function checkScoreBadges(){if(score>=1e6)badge('millionaire');if((save.squashed||0)+squishes>=10000)badge('head-hunter')}
 function badge(id){if(!badges[id]){badges[id]=1;nt({type:'badge',id})}}
 function setPause(p){if(!started||over)return;paused=p;showOv(p?'cardPause':null)}
 /* ---------- fx ---------- */
@@ -447,7 +449,7 @@ let nogT=-1e9,linesT=-1e9;
 function nogText(t,x,y,T=nogT){const e=(performance.now()-T)/1000;if(e<.8&&Math.floor(e*8)%2===0){cx.save();cx.lineJoin='round';cx.lineWidth=Math.max(3,parseFloat(cx.font)*.18);cx.strokeStyle=INK;cx.strokeText(t,x,y);cx.fillStyle=YEL;cx.fillText(t,x,y);cx.restore()}else{cx.fillStyle=INK;cx.fillText(t,x,y)}}
 const NOGIMG=trk(new Image());NOGIMG.src='art/wolf/face_over.webp';
 function nogHead(x,y,h){if(!(NOGIMG.complete&&NOGIMG.naturalWidth))return 0;const w=NOGIMG.naturalWidth*h/NOGIMG.naturalHeight;cx.drawImage(smooth(NOGIMG,h*(devicePixelRatio||1)),x,y-h/2,w,h);return w}
-function hudBar(){const B=card.bar,lv=level||1,prog=lv>=MAX_LEVEL?1:((lines||0)%10)/10,q=Math.min(1,(meter||0)/GHOST_EVERY);
+function hudBar(){const B=card.bar,lv=level||1,prog=((lines||0)%10)/10,q=Math.min(1,(meter||0)/GHOST_EVERY);
  rr(B.x,B.y,B.w,B.h,16,CREAM,4,5);
  const ws=[.27,.17,.17,.17,.22],xs=[];let x=B.x;for(const w of ws){xs.push(x);x+=B.w*w}
  /* level segment in yellow */
@@ -461,7 +463,7 @@ function hudBar(){const B=card.bar,lv=level||1,prog=lv>=MAX_LEVEL?1:((lines||0)%
  if(started&&queue)preview(queue[0],xs[4]+8,B.y+21,B.w*ws[4]-16,B.h-26);
 }
 /* PC: one tall stats panel, the same height and style as the Next panel; sections split by ink lines */
-function hudPanel(){const P=card.panel,N=card.next,lv=level||1,prog=lv>=MAX_LEVEL?1:((lines||0)%10)/10;
+function hudPanel(){const P=card.panel,N=card.next,lv=level||1,prog=((lines||0)%10)/10;
  rr(P.x,P.y,P.w,P.h,18,CREAM,4,5);cx.save();cx.beginPath();cx.roundRect(P.x+2,P.y+2,P.w-4,P.h-4,16);cx.clip();
  const hs=[.17,.12,.12,.12].map(f=>Math.round(P.h*f)),ys=[P.y];for(const h of hs)ys.push(ys[ys.length-1]+h);
  const L=P.x+16,Rx=P.x+P.w-16,num=Math.min(34,hs[1]*.42);
@@ -480,7 +482,7 @@ function hudPanel(){const P=card.panel,N=card.next,lv=level||1,prog=lv>=MAX_LEVE
  /* Next panel */
  rr(N.x,N.y,N.w,N.h,18,CREAM,4,5);cx.fillStyle=INK;cx.font=lab(15);cx.fillText('NEXT',N.x+16,N.y+26);
  if(started&&queue){const ih=(N.h-40)/N.n;for(let i=0;i<N.n;i++)preview(queue[i],N.x+12,N.y+36+i*ih,N.w-24,ih-10)}}
-function hud(){if(card.bar)return hudBar();if(card.panel)return hudPanel();const S=card.score,N=card.next,lv=level||1,prog=lv>=MAX_LEVEL?1:((lines||0)%10)/10;cx.textAlign='left';cx.textBaseline='alphabetic';
+function hud(){if(card.bar)return hudBar();if(card.panel)return hudPanel();const S=card.score,N=card.next,lv=level||1,prog=((lines||0)%10)/10;cx.textAlign='left';cx.textBaseline='alphabetic';
  /* Score sticker: N badge, big Frankys number, the bandit ghost's meter along the bottom */
  rr(S.x,S.y,S.w,S.h,18,CREAM,4,5);cx.fillStyle=INK;cx.font=lab(13);cx.fillText('SCORE',S.x+14,S.y+21);
  {const t=(score||0).toLocaleString(),mw=S.w-24;let fs=Math.min(34,S.h*.5);cx.font=font(fs);const m=cx.measureText(t).width;if(m>mw){fs*=mw/m;cx.font=font(fs)}cx.fillText(t,S.x+14,S.y+S.h-16)}
