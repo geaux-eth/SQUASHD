@@ -19,7 +19,7 @@
    LAYOUT: board centred; score, level, lines, best in their own cards; touch pad */
 :root{--display:'Frankys','LilitaE',system-ui,sans-serif;--small:'LilitaE','Lilita One',system-ui,sans-serif;color-scheme:light;--ink:#1A1B22;--cream:#FFF9EB;--yel:#FFC821;--bg:#8AECD3}
 *{box-sizing:border-box;min-width:0}
-html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);font:16px/1.45 Nunito,system-ui,sans-serif;color:var(--ink);touch-action:manipulation;-webkit-user-select:none;user-select:none}
+html,body{margin:0;height:100%;height:100dvh;overflow:hidden;background:var(--bg);font:16px/1.45 Nunito,system-ui,sans-serif;color:var(--ink);touch-action:manipulation;-webkit-user-select:none;user-select:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -44,7 +44,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);font:16px/1.
 </div>
 
 <style>
-#ov{position:fixed;inset:0;display:grid;place-items:center;padding:16px;background:rgba(26,27,34,.35);overflow:auto}
+#ov{position:fixed;inset:0;height:100vh;height:100dvh;display:grid;place-items:center;padding:16px;background:rgba(26,27,34,.35);overflow:auto}
 #ov[hidden]{display:none}
 .card{background:var(--cream);border:4px solid var(--ink);box-shadow:0 0 0 6px #fff;border-radius:24px;padding:24px clamp(18px,4vw,34px);max-width:560px;width:100%;text-align:center}
 .card h1{font:clamp(44px,10vw,68px)/1 "Lilita One",system-ui;margin:0}
