@@ -96,6 +96,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);font:16px/1.
 .cdots i{width:9px;height:9px;border-radius:50%;border:2px solid var(--ink);background:#fff}
 .cdots i.on{background:var(--ink)}
 #ov:has(#cardBadge:not([hidden])){background:rgba(26,27,34,.72)}
+.bstage[hidden]{display:none}
 .bstage{display:flex;flex-direction:column;align-items:center;text-align:center;perspective:900px;position:relative;padding:10px}
 .coin{width:min(58vw,260px);aspect-ratio:1;position:relative;transform-style:preserve-3d}
 .coin img{position:absolute;inset:0;width:100%;height:100%;backface-visibility:hidden;-webkit-backface-visibility:hidden}
@@ -119,6 +120,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);font:16px/1.
 .btxt p{margin:0;font:17px/1.3 var(--small);color:#fff}
 #bNext{margin-top:20px;opacity:0}.bstage.go #bNext{animation:fadeup .4s 1.9s ease-out both}
 @media (prefers-reduced-motion:reduce){.bstage.go .coin{animation:none}}
+body:not(.playing) .pad{display:none!important}
 #again{color:#fff;-webkit-text-stroke:1.2px var(--ink);paint-order:stroke fill;text-shadow:0 2px 0 var(--ink),0 3px 0 var(--ink)}
 .bounce i{display:inline-block;font-style:normal;animation:hop 1.4s ease-in-out infinite}
 @keyframes hop{0%,60%,100%{transform:translateY(0)}20%{transform:translateY(-5px) rotate(-4deg)}40%{transform:translateY(1px)}}
@@ -287,7 +289,7 @@ const headOf=g=>g.cells[g.head];
 /* The intact cannonball bear's head sits across both top cells, so both count as head. */
 const headCells=g=>PART[g.t]?g.cells.filter(c=>c.s===0):g.t==='O'&&g.cells.length===4&&g.head===0?[g.cells[0],g.cells[1]]:[headOf(g)];
 const isHead=(g,x,y)=>headCells(g).some(h=>h.x===x&&h.y===y);
-function start(){if(!READY)return;clearTimeout(ovTimer);bq.length=0;grid=[...Array(ROWS)].map(()=>Array(COLS).fill(null));groups=[];bag=[];queue=[];for(let i=0;i<3;i++)queue.push(draw7());
+function start(){if(!READY)return;clearTimeout(ovTimer);bq.length=0;document.body.classList.add('playing');grid=[...Array(ROWS)].map(()=>Array(COLS).fill(null));groups=[];bag=[];queue=[];for(let i=0;i<3;i++)queue.push(draw7());
  score=lines=squishes=meter=gcombos=0;mPos=0;booing=null;level=1;over=0;overT=0;paused=0;combo=-1;clearing=null;badges={};parts.length=pops.length=0;started=1;spawn();showOv(null);initAudio()}
 function spawn(){const t=queue.shift();queue.push(draw7());const n=TYPES[t].n;
  cur={t,r:0,ra:0,va:0,x:t==='G'?4:n==2?4:3,y:t==='G'?TOP:1,born:performance.now()};cur.vx=cur.x;cur.vy=cur.y-1;dropT=lockT=lockMoves=0;if(!fits(cur,0,cur.x,cur.y))gameOver()}
@@ -352,7 +354,7 @@ function finishClear(){const rows=clearing.rows;rebuild(c=>rows.includes(c.y),c=
  if(!groups.length){const b=[0,800,1200,1800,2000][rows.length]*level;score+=b;pop('All Clear!',COLS/2,8,YEL,1.6);pop('+'+b.toLocaleString(),COLS/2,9.6,CREAM,.9);flashT=1;shake=12;sfx('four');setTimeout(()=>sfx('level'),350);haptic([80,40,80,40,160]);badge('all-clear');if(clearing.gh)badge('genius');badge('all-clear')}const nl=1+Math.floor(lines/10);
  if(nl>level){level=nl;flashT=.8;pop(level===MAX_LEVEL?'Top speed!':'Level '+level,COLS/2,9,YEL,1.3);sfx('level');nt({type:'level',level:'level-'+level});if(level>=20)badge('level-20');if(level>=50)badge('level-50');checkScoreBadges()}
  checkScoreBadges();clearing=null;spawn()}
-function gameOver(){if(over)return;checkScoreBadges();over=1;overT=0;cur=null;canNew=0;sfx('over');haptic([120,60,200]);
+function gameOver(){if(over)return;checkScoreBadges();document.body.classList.remove('playing');over=1;overT=0;cur=null;canNew=0;sfx('over');haptic([120,60,200]);
  if(score>best){best=score;try{localStorage.setItem('squashd-best',best)}catch(e){}}
  save.squashed+=squishes;save.bestLevel=Math.max(save.bestLevel,level);
  nt({type:'score',score});nt({type:'stat',id:'squashed',value:save.squashed,label:'Noggins'});post({type:'nibbles-save',data:save});
@@ -417,7 +419,7 @@ const font=s=>`${s}px Frankys,LilitaE,system-ui`,lab=s=>`${s+1}px LilitaE,system
 /* Start screen: Nibble pieces tumbling down behind the logo. */
 let decoL=[],decoT=0,decoLast=0,decoBag=[],decoPrev=null;
 function deco(){if(!READY)return;const now=performance.now()/1000,dt=Math.min(.05,now-(decoLast||now));decoLast=now;const k=Math.max(26,Math.min(44,W/11));
- if((decoT-=dt)<=0){decoT=.55+Math.random()*.5;if(!decoBag.length){decoBag=PIECES.slice().sort(()=>Math.random()-.5);if(decoBag[0]===decoPrev)decoBag.push(decoBag.shift())}const t=decoBag.shift();decoPrev=t;let x,tries=0;do{x=Math.random()*(W-k*3)}while(tries++<8&&decoL.some(q=>q.y<k*3&&Math.abs(q.x-x)<k*3.2));decoL.push({t,x,y:-k*4,vy:(50+Math.random()*50),r:Math.floor(Math.random()*4),vr:(Math.random()-.5)*.6,k})}
+ if((decoT-=dt)<=0){decoT=.55+Math.random()*.5;if(!decoBag.length){decoBag=PIECES.slice().sort(()=>Math.random()-.5);if(decoBag[0]===decoPrev)decoBag.push(decoBag.shift())}const t=decoBag.shift();decoPrev=t;let x,tries=0;do{x=Math.random()*(W-k*3)}while(tries++<8&&decoL.some(q=>q.y<k*3&&Math.abs(q.x-x)<k*3.2));decoL.push({t,x,y:-k*4,vy:(50+Math.random()*50),r:Math.floor(Math.random()*4),vr:0,k})/* square to the grid, no spinning */}
  for(const p of decoL){p.y+=p.vy*dt;p.r+=p.vr*dt;drawArt(cx,p.t,p.x,p.y,p.r,p.k)}decoL=decoL.filter(p=>p.y<H+p.k*2)}
 /* Background: the level's Nibble PFP colour with a slow-drifting pattern of the Nibbles N in a slightly darker shade. */
 const bgPats={};function shade(h,f){const n=parseInt(h.slice(1),16),c=[n>>16,n>>8&255,n&255].map(v=>Math.round(v*f));return`rgb(${c})`}
