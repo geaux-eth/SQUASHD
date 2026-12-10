@@ -2,7 +2,7 @@
 
 - Official line: "Keep stacking. Don't get SQUASHD!" (GEAUX, Dec 10; replaces "Stack 'em up..."; same studio feel as BONKD). Name locked Dec 9, 2026.
 - A falling-block game for the Nibble This arcade: each of the 7 pieces is a Nibble bent into the shape. Separate from BONKD: don't carry over BONKD's code, characters (Todd, Grumble, Booster) or mechanics unless GEAUX asks.
-- Live at https://geaux-eth.github.io/SQUASHD/ (GitHub Pages, main branch, root; the repo name is SQUASHD in capitals and the address is case-sensitive). cover.png is the arcade cartridge picture (placeholder critters). index.html is the whole game; music.mp3 is the track ("Gameotoon" by SlimeyFox, royalty free).
+- Live at https://geaux-eth.github.io/SQUASHD/ (GitHub Pages, main branch, root; the repo name is SQUASHD in capitals and the address is case-sensitive). cover.png is the arcade cartridge picture (SQUASHD! logo over Sea Foam N pattern, GEAUX Dec 10). index.html is the whole game; music.mp3 is the track ("Gameotoon" by SlimeyFox, royalty free).
 - Full design plan: the Nibble Games project doc claude/nibbles-stacker-design.md (cast, faces, line-clear cuts, Ghost, scoring, badges, leaderboard, art direction).
 - The art is the real Nibble art (art/), from ChatGPT sheets GEAUX makes; never draw Nibbles from imagination. Nothing that isn't final art may ever show: PLAY stays "LOADING…" until every picture and font has loaded (trk() wraps every new Image).
 - Fonts: Frankys for big text (numbers, buttons, titles), Lilita One (embedded as LilitaE) for small labels.
