@@ -15,3 +15,4 @@
 - When sending to the arcade: preview first, declare every badge id the code sends. No "Made with" credit: GEAUX made SQUASHD himself (Dec 10). CD is only credited as the holder of Raccoon #5707, the S piece.
 - Cheating limits (max_score, min_seconds): GEAUX said not to worry about cheaters for now (Dec 9). Leave them unset (Nibble This's defaults) unless he brings it back up.
 - Touch tuck (Dec 10): a downward drag ignores sideways drift, but a deliberate sideways push (about a cell) switches to sliding, and a piece resting on the stack waits 1 s to lock while the finger is down. Only a quick flick hard-drops.
+- No landing preview (GEAUX, Dec 10: too much on screen): the falling piece is the only piece drawn; the Bandit keeps his dashed 3x3 reach box.

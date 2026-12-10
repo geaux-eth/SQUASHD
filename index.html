@@ -283,7 +283,7 @@ function addMeter(n){meter+=n;if(meter>=GHOST_EVERY){meter-=GHOST_EVERY;if(queue
 function checkLines(gh){const full=[];for(let y=0;y<ROWS;y++)if(grid[y].every(Boolean))full.push(y);
  if(full.length){let hz=0;const nog=new Set();for(const y of full){let any=0;for(let x=0;x<COLS;x++){if(isHead(grid[y][x].g,x,y)){any=1;nog.add(grid[y][x].g)}}hz+=any}addMeter(hz);
   /* noggins: each Nibble whose head is zapped by the clear (GEAUX, Dec 10: not for landing on a head) */
-  if(nog.size){const nh=nog.size;squishes+=nh;nogT=performance.now();score+=25*nh;const py=full[full.length-1]-TOP+1.3;setTimeout(()=>{pop(nh>1?'NOGGINS! \u00d7'+nh:'NOGGIN!',COLS/2,py,YEL,.85);pop('+'+25*nh,COLS/2,py+.9,CREAM,.6)},250);if(squishes>=25)badge('squasher')}clearing={rows:full,t:0};combo++;const n=full.length;
+  if(nog.size){const nh=nog.size;squishes+=nh;nogT=performance.now();score+=25*nh;const py=Math.max(1,full[0]-TOP-1.7);setTimeout(()=>pop((nh>1?'NOGGINS! \u00d7'+nh:'NOGGIN!')+' +'+25*nh,COLS/2,py,YEL,.75),250);if(squishes>=25)badge('squasher')}clearing={rows:full,t:0};combo++;const n=full.length;
   for(const y of full)for(let x=0;x<COLS;x++)burst(x,y,grid[y][x].g.col);
   if(CALL[n])pop(CALL[n],COLS/2,full[0]-TOP-.3,n==4?YEL:CREAM,n==4?1.5:1.1);if(gh){const fy=full[0]-TOP-2.2;setTimeout(()=>{pop('Bandit combo!',COLS/2,fy,'#DDE0FF',1.15);sfx('boo')},450)}else if(combo>0)pop('Combo ×'+(combo+1),COLS/2,full[0]-TOP+1.1,CREAM,.75);
   sfx(n==4?'four':'clear');haptic(n==4?[60,40,60,40,120]:[40]);shake=n==4?13:5;
@@ -421,7 +421,7 @@ function render(){cx.setTransform(dpr,0,0,dpr,0,0);bgFill();document.body.style.
  if(gOut){const el=(performance.now()-gOut.t0)/1000;if(el>.3)gOut=null;else gdraw(cx,'poof',el<.15?4:5,bx+(gOut.x+.5)*Lc,by+(gOut.y-TOP+.5-el)*Lc,Lc*2.4,1-el/.3)}
  if(cur&&cur.t==='G'){const X=bx+(cur.vx-1)*Lc,Y=by+(cur.vy-1-TOP)*Lc;cx.setLineDash([6,5]);cx.lineWidth=2.5;cx.strokeStyle='rgba(26,27,34,.45)';cx.beginPath();cx.roundRect(X+2,Y+2,Lc*3-4,Lc*3-4,10);cx.stroke();cx.setLineDash([]);
   {const X=bx+(cur.vx+.5)*Lc,Y=by+(cur.vy-TOP+.5)*Lc,age=(performance.now()-cur.born)/1000;if(!(age<.36?gdraw(cx,'poof',Math.min(2,Math.floor(age/.12)),X,Y,Lc*1.8):gdraw(cx,'float',gloop(8),X,Y,Lc*1.8)))spook(cx,X,Y,Lc*1.8,.95)}}
- if(cur&&cur.t!=='G'){const d=TYPES[cur.t],gc=ghost,segs=d.segs;if(!drawArt(cx,cur.t,bx+cur.x*Lc,by+(gy-TOP)*Lc,cur.r,Lc,{ghost:1}))critter(cx,gc.map(c=>[bx+(c.x+.5)*Lc,by+(c.y-TOP+.5)*Lc]),segs,0,d.col,Lc,{},{ghost:1,alpha:.13,ball:d.ball});
+ if(cur&&cur.t!=='G'){const d=TYPES[cur.t],gc=ghost,segs=d.segs;/* no landing preview (GEAUX, Dec 10: too much on screen) */
   const cs=cellsOf(cur),n=d.n,ccx=bx+(cur.vx+n/2)*Lc,ccy=by+(cur.vy-TOP+n/2)*Lc,th=(cur.va-cur.ra)*Math.PI/2,co=Math.cos(th),si=Math.sin(th);
   const pts=cs.map(c=>{const px=(c.a+.5-n/2)*Lc,py=(c.b+.5-n/2)*Lc;return[ccx+px*co-py*si,ccy+px*si+py*co]});
   const near=gy-cur.y<=1,onHead=ghost.some(c=>{const b=c.y+1<ROWS&&grid[c.y+1][c.x];return b&&isHead(b.g,c.x,c.y+1)});
