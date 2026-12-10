@@ -12,5 +12,5 @@
 - Words: "squashed" = a piece lands on a head (+25). "Zapped" = disappears in a line clear. The Ghost meter counts cleared lines with at least one head (25 to call the Ghost; GEAUX halved it from 50 on Dec 10).
 - Never say "pond" in anything we write (Franky's language); say the Nibbles leaderboard.
 - NEVER send, edit or take live anything on Nibble This (send_game, edit_game, go_live, item pictures) without GEAUX's explicit permission first (GEAUX, Dec 9: it was sent as a preview without asking, before the art was ready). The game is NOT to go public until the Nibble art is done.
-- When sending to the arcade: preview first, CD under "Made with" (send form), declare every badge id the code sends.
+- When sending to the arcade: preview first, declare every badge id the code sends. No "Made with" credit: GEAUX made SQUASHD himself (Dec 10). CD is only credited as the holder of Raccoon #5707, the S piece.
 - Cheating limits (max_score, min_seconds): GEAUX said not to worry about cheaters for now (Dec 9). Leave them unset (Nibble This's defaults) unless he brings it back up.
