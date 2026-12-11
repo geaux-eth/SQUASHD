@@ -620,7 +620,7 @@ if(inM)try{parent.postMessage({type:'nibbles-pad-ready'},'*');
  parent.postMessage({type:'nibbles-sheet',sheet:{about:'Stack falling Nibbles into full lines. Each piece is a real Nibble bent into the shape.',
   play:['Move and spin each falling Nibble to fill whole rows; full rows clear.','Clear a row with a Nibble\'s head in it for a NOGGIN (+25).','Clear lines with heads to fill the Bandit meter; at 25 he drops in next.','Drop the Bandit to BOO the 3x3 around him away; the gap closes up and can clear more lines.','Clear 4 lines at once for a SQUASHD!'],
   win:'Score as high as you can before the stack reaches the top.',
-  controls:{phone:'stick',move:'Move',a:'Spin',b:'Drop'},needs:['scores','items','saves','haptics']}},'https://www.nibblethis.wtf')}catch(e){}
+  controls:{phone:'pad',move:'Move',a:'Spin',b:'Drop'},needs:['scores','items','saves','haptics']}},'https://www.nibblethis.wtf')}catch(e){}
 /* ---------- overlays & boot ---------- */
 function $(id){return document.getElementById(id)}
 /* shrink any stat label or number that doesn't fit its box */
