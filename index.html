@@ -434,8 +434,9 @@ function deco(){if(!READY)return;const now=performance.now()/1000,dt=Math.min(.0
  for(const p of decoL){p.y+=p.vy*dt;p.r+=p.vr*dt;drawArt(cx,p.t,p.x,p.y,p.r,p.k)}decoL=decoL.filter(p=>p.y<H+p.k*2)}
 /* Background: the level's Nibble PFP colour with a slow-drifting pattern of the Nibbles N in a slightly darker shade. */
 const bgPats={};function shade(h,f){const n=parseInt(h.slice(1),16),c=[n>>16,n>>8&255,n&255].map(v=>Math.round(v*f));return`rgb(${c})`}
-function bgFill(){const col=bandCol(),ok=document.fonts?document.fonts.check('40px Frankys'):true,key=col+ok;let p=bgPats[key];
- if(!p){const T=150,c=document.createElement('canvas');c.width=c.height=T;const g=c.getContext('2d');g.fillStyle=col;g.fillRect(0,0,T,T);g.fillStyle=shade(col,.9);g.font='44px Frankys,"Lilita One",sans-serif';g.textAlign='center';g.textBaseline='middle';
+/* Safari can say a font is ready before it is, so the N pattern is only built once every font has really loaded (READY); before that it's the plain colour, never a stand-in N. */
+function bgFill(){const col=bandCol();if(!READY){cx.fillStyle=col;cx.fillRect(0,0,W,H);return}const key=col;let p=bgPats[key];
+ if(!p){const T=150,c=document.createElement('canvas');c.width=c.height=T;const g=c.getContext('2d');g.fillStyle=col;g.fillRect(0,0,T,T);g.fillStyle=shade(col,.9);g.font='44px Frankys';g.textAlign='center';g.textBaseline='middle';
   for(const[x,y]of[[37,37],[112,112]]){g.save();g.translate(x,y);g.rotate(-.26);g.fillText('N',0,0);g.restore()}p=bgPats[key]=cx.createPattern(c,'repeat')}
  const t=performance.now()/1000,o=(t*9)%150;cx.save();cx.translate(o-150,o-150);cx.fillStyle=p;cx.fillRect(0,0,W+300,H+300);cx.restore()}
 function render(){cx.setTransform(dpr,0,0,dpr,0,0);bgFill();document.body.style.background=bandCol();
