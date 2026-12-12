@@ -286,7 +286,8 @@ function face(g,r,f,col){const st=f.st,lw=Math.max(2,r*.13);g.lineWidth=lw;g.str
  if(f.sweat||st==='worry'||st==='grump'){g.beginPath();g.moveTo(r*.78,-r*.75);g.quadraticCurveTo(r*1.02,-r*.38,r*.8,-r*.3);g.quadraticCurveTo(r*.58,-r*.38,r*.78,-r*.75);g.fillStyle='#BDEBFF';g.fill();g.lineWidth=lw*.7;g.stroke()}}
 /* ---------- game state ---------- */
 /* Fall speed: 800 ms a row at level 1, a little faster each level, top speed (70 ms) at level 20, the last level. */
-const MAX_LEVEL=20,fallMs=()=>Math.max(70,800*Math.pow(.88,Math.min(level,MAX_LEVEL)-1));
+/* Even ramp (GEAUX, Dec 12): every level adds the same speed, 1.5 rows/s at level 1 up to 11.5 at level 20 (top speed). */
+const MAX_LEVEL=20,fallMs=()=>1000/(1.5+(Math.min(level,MAX_LEVEL)-1)*10/19);
 let grid,groups,bag,queue,cur,score,lines,level,over=0,paused=0,started=0,clearing=null,dropT,lockT,lockMoves,combo,best=0,shake=0,das=0,dasT=0,
  badges={},squishes=0,gcombos=0,meter=0,booing=null,gOut=null,laughT=0,overT=0,ovTimer=0,canNew=1,save={squashed:0,bestLevel:0},gid=0,ghost=[],flashT=0;
 try{best=+localStorage.getItem('squashd-best')||0}catch(e){}
@@ -316,12 +317,12 @@ function lock(){if(cur.t==='G')return boo();const cs=cellsOf(cur);if(cs.some(c=>
  for(const c of g.cells)grid[c.y][c.x]={g,s:c.s};groups.push(g);cur=null;canHold=1;
  if(sq){sfx('squish');haptic([30])}else sfx('lock');
  if(!checkLines()){combo=-1;spawn()}}
-/* Ghost meter: +1 for every cleared line that has at least one head in it (1 head or 5, it's one unit). */
+/* Bandit meter: +1 for every noggin (a head zapped by a line clear); 25 calls the Bandit. */
 function addMeter(n){meter+=n;if(meter>=GHOST_EVERY){meter-=GHOST_EVERY;if(queue[0]!=='G')queue.unshift('G');pop('Bandit next!',COLS/2,6,'#DDE0FF',1)}}
 function checkLines(gh){const full=[];for(let y=0;y<ROWS;y++)if(grid[y].every(Boolean))full.push(y);
- if(full.length){let hz=0;const nog=new Set();for(const y of full){let any=0;for(let x=0;x<COLS;x++){if(isHead(grid[y][x].g,x,y)){any=1;nog.add(grid[y][x].g)}}hz+=any}addMeter(hz);
+ if(full.length){let hz=0;const nog=new Set();for(const y of full){let any=0;for(let x=0;x<COLS;x++){if(isHead(grid[y][x].g,x,y)){any=1;nog.add(grid[y][x].g)}}hz+=any}/*meter counts noggins (GEAUX, Dec 12)*/
   /* noggins: each Nibble whose head is zapped by the clear (GEAUX, Dec 10: not for landing on a head) */
-  if(nog.size){const nh=nog.size;squishes+=nh;nogT=performance.now();score+=25*nh;const py=Math.max(1,full[0]-TOP-1.7);setTimeout(()=>pop((nh>1?'NOGGINS! \u00d7'+nh:'NOGGIN!')+' +'+25*nh,COLS/2,py,YEL,.75),250);}clearing={rows:full,t:0,gh};combo++;const n=full.length;
+  if(nog.size){const nh=nog.size;squishes+=nh;nogT=performance.now();score+=25*nh;addMeter(nh);const py=Math.max(1,full[0]-TOP-1.7);setTimeout(()=>pop((nh>1?'NOGGINS! \u00d7'+nh:'NOGGIN!')+' +'+25*nh,COLS/2,py,YEL,.75),250);}clearing={rows:full,t:0,gh};combo++;const n=full.length;
   for(const y of full)for(let x=0;x<COLS;x++)burst(x,y,grid[y][x].g.col);
   if(CALL[n])pop(CALL[n],COLS/2,full[0]-TOP-.3,n==4?YEL:CREAM,n==4?1.5:1.1);if(gh){const fy=full[0]-TOP-2.2;setTimeout(()=>{pop('Bandit combo!',COLS/2,fy,'#DDE0FF',1.15);sfx('boo')},450)}else if(combo>0)pop('Combo ×'+(combo+1),COLS/2,full[0]-TOP+1.1,CREAM,.75);
   sfx(n==4?'four':'clear');haptic(n==4?[60,40,60,40,120]:[40]);shake=n==4?13:5;
@@ -619,7 +620,7 @@ addEventListener('message',e=>{const d=e.data;if(!d||typeof d!=='object')return;
 if(inM)try{parent.postMessage({type:'nibbles-pad-ready'},'*');
  /* the game sheet: how SQUASHD explains itself in the arcade */
  parent.postMessage({type:'nibbles-sheet',sheet:{about:'Stack falling Nibbles into full lines. Each piece is a real Nibble bent into the shape.',
-  play:['Move and spin each falling Nibble to fill whole rows; full rows clear.','Clear a row with a Nibble\'s head in it for a NOGGIN (+25).','Clear lines with heads to fill the Bandit meter; at 25 he drops in next.','Drop the Bandit to BOO the 3x3 around him away; the gap closes up and can clear more lines.','Clear 4 lines at once for a SQUASHD!'],
+  play:['Move and spin each falling Nibble to fill whole rows; full rows clear.','Clear a row with a Nibble\'s head in it for a NOGGIN (+25).','Every noggin fills the Bandit meter; at 25 noggins he drops in next.','Drop the Bandit to BOO the 3x3 around him away; the gap closes up and can clear more lines.','Clear 4 lines at once for a SQUASHD!'],
   win:'Score as high as you can before the stack reaches the top.',
   controls:{phone:'pad',move:'Move',a:'Spin',b:'Drop'},needs:['scores','items','saves','haptics']}},'https://www.nibblethis.wtf')}catch(e){}
 /* ---------- overlays & boot ---------- */
