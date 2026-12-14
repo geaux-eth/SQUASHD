@@ -36,6 +36,12 @@ html,body{margin:0;height:100%;height:100dvh;overflow:hidden;background:var(--bg
 .pad .ib img{display:block;width:100%;height:auto;pointer-events:none;-webkit-user-drag:none}
 .pad .ib .dnim{position:absolute;left:0;bottom:0;visibility:hidden}.pad .ib.dn .up{visibility:hidden}.pad .ib.dn .dnim{visibility:visible}
 .pad .padgap{flex:.35}
+.dtitle{font:28px/1.1 Frankys,sans-serif;margin:0 0 6px;color:var(--ink);letter-spacing:.02em}
+.diffbtn{width:min(68vw,250px);margin-top:14px}#dSquob{width:min(74vw,276px)}
+.dnote{font:14px/1.2 var(--small);color:var(--ink);opacity:.75;margin:6px 0 0;text-align:center}
+#diffBack{width:52px;margin-top:16px}
+.endbtns{display:flex;gap:18px;justify-content:center;align-items:flex-end;margin-top:12px}.endbtns .artbtn{margin:0;width:92px}
+.artbtn.sel{animation:selpulse 1s ease-in-out infinite}@keyframes selpulse{50%{transform:scale(1.07)}}
 .artbtn{display:block;margin:18px auto 0;padding:0;border:0;background:none;position:relative;cursor:pointer;-webkit-tap-highlight-color:transparent;outline:none;touch-action:manipulation}
 .artbtn img{display:block;width:100%;height:auto;pointer-events:none;-webkit-user-drag:none}.artbtn .dnim{position:absolute;left:0;bottom:0;visibility:hidden}
 .artbtn.dn .up{visibility:hidden}.artbtn.dn .dnim{visibility:visible}
@@ -149,10 +155,11 @@ body:not(.playing) .pad{display:none!important}
     <button class="ib artbtn" id="play" aria-label="Play"><img class="up" src="art/ui/play_up.webp" alt=""><img class="dnim" src="art/ui/play_dn.webp" alt=""><span class="ld">LOADING…</span></button>
     <button class="ib artbtn" id="credits" aria-label="Shoutouts"><img class="up" src="art/ui/shout_up.webp" alt=""><img class="dnim" src="art/ui/shout_dn.webp" alt=""></button>
   </div>
+  <div class="card" id="cardDiff" hidden><h2 class="dtitle">Pick your difficulty</h2><button class="ib artbtn diffbtn" id="dSquishd" aria-label="SQUISHD, easy"><img class="up" src="art/ui/squishd_up.webp" alt=""><img class="dnim" src="art/ui/squishd_dn.webp" alt=""></button><p class="dnote">Easy · ½ the points</p><button class="ib artbtn diffbtn" id="dSquashd" aria-label="SQUASHD, normal"><img class="up" src="art/ui/squashd_up.webp" alt=""><img class="dnim" src="art/ui/squashd_dn.webp" alt=""></button><p class="dnote">Normal</p><button class="ib artbtn diffbtn" id="dSquob" aria-label="SQUOBLITERATD, hard"><img class="up" src="art/ui/squob_up.webp" alt=""><img class="dnim" src="art/ui/squob_dn.webp" alt=""></button><p class="dnote">Hard · 2× the points</p><button class="ib artbtn " id="diffBack" aria-label="Back"><img class="up" src="art/ui/back_up.webp" alt=""><img class="dnim" src="art/ui/back_dn.webp" alt=""></button></div>
   <div class="card" id="cardCredits" hidden><img class="plogo" src="art/logo_word.webp" alt="SQUASHD!"><dl class="crd"><dt>Made by</dt><dd>GEAUX</dd><dt>Nibbles art by</dt><dd>Fordenad · Lonely Lily Studios</dd><dt>Nibble This</dt><dd>CD</dd><dt>Music</dt><dd>“Gameotoon” by SlimeyFox</dd></dl><h3 class="crh">The Cast</h3><div class="cast1"><button class="cnav" id="cPrev" aria-label="Previous">‹</button><div class="cshow" id="cShow"><img id="cImg" alt=""><div class="cname"><b id="cName"></b><span id="cNum"></span></div><small id="cOwn"></small></div><button class="cnav" id="cNext" aria-label="Next">›</button></div><div class="cdots" id="cDots"></div><button class="ib artbtn" id="credBack" aria-label="Back"><img class="up" src="art/ui/back_up.webp" alt=""><img class="dnim" src="art/ui/back_dn.webp" alt=""></button></div>
   <div class="card" id="cardPause" hidden><img class="plogo" src="art/logo_word.webp" alt="SQUASHD!"><div class="big ptag">Paused</div><div class="row"><button class="btn bounce" id="resume" aria-label="Resume"><span aria-hidden="true"><i style="animation-delay:0.00s">R</i><i style="animation-delay:0.07s">E</i><i style="animation-delay:0.14s">S</i><i style="animation-delay:0.21s">U</i><i style="animation-delay:0.28s">M</i><i style="animation-delay:0.35s">E</i></span></button><button class="btn alt" id="restart1">New Game</button></div></div>
   <div class="bstage" id="cardBadge" hidden><div class="bglow"></div><div class="coin" id="bCoin"><img class="f" alt=""><img class="k" alt=""></div><div class="bspark" id="bSpark"></div><div class="btxt"><small>Badge</small><h2 id="bName"></h2><p id="bWhat"></p></div><button class="btn" id="bNext">Next</button></div>
-  <div class="card" id="cardOver" hidden><div class="heads"><img src="art/gecko/face_over.webp" alt="" style="flex-grow:2.094"><img src="art/bear/face_over.webp" alt="" style="flex-grow:1.753"><img src="art/gnome/face_over.webp" alt="" style="flex-grow:1.718"><img src="art/raccoon/face_over.webp" alt="" style="flex-grow:1.933"><img src="art/wolf/face_over.webp" alt="" style="flex-grow:1.757"><img src="art/beaver/face_over.webp" alt="" style="flex-grow:1.843"><img src="art/cock/face_over.webp" alt="" style="flex-grow:1.595"></div><h2 class="gotsq" aria-label="You got SQUASHD!"><small>you got</small><img class="lw" src="art/logo_word.webp" alt=""></h2><div class="big" id="fScore">0</div><div class="hi"><span>High score</span><b id="fBest">0</b></div><div class="strip"><div><span>Level</span><b id="fLevel">1</b></div><div><span>Lines</span><b id="fLines">0</b></div><div><span>Noggins</span><b id="fSq">0</b></div><div><span>Bandits</span><b id="fGc">0</b></div></div><button class="btn bounce" id="again" aria-label="New Game"><span aria-hidden="true"><i style="animation-delay:0.00s">N</i><i style="animation-delay:0.07s">E</i><i style="animation-delay:0.14s">W</i><i style="animation-delay:0.21s">&nbsp;</i><i style="animation-delay:0.28s">G</i><i style="animation-delay:0.35s">A</i><i style="animation-delay:0.42s">M</i><i style="animation-delay:0.49s">E</i></span></button></div>
+  <div class="card" id="cardOver" hidden><div class="heads"><img src="art/gecko/face_over.webp" alt="" style="flex-grow:2.094"><img src="art/bear/face_over.webp" alt="" style="flex-grow:1.753"><img src="art/gnome/face_over.webp" alt="" style="flex-grow:1.718"><img src="art/raccoon/face_over.webp" alt="" style="flex-grow:1.933"><img src="art/wolf/face_over.webp" alt="" style="flex-grow:1.757"><img src="art/beaver/face_over.webp" alt="" style="flex-grow:1.843"><img src="art/cock/face_over.webp" alt="" style="flex-grow:1.595"></div><h2 class="gotsq" aria-label="You got SQUASHD!"><small>you got</small><img class="lw" src="art/logo_word.webp" alt=""></h2><div class="big" id="fScore">0</div><div class="hi"><span>High score</span><b id="fBest">0</b></div><div class="strip"><div><span>Level</span><b id="fLevel">1</b></div><div><span>Lines</span><b id="fLines">0</b></div><div><span>Noggins</span><b id="fSq">0</b></div><div><span>Bandits</span><b id="fGc">0</b></div></div><p class="dnote" id="fMode">SQUASHD</p><div class="endbtns"><button class="ib artbtn " id="again" aria-label="Again, same difficulty"><img class="up" src="art/ui/again_up.webp" alt=""><img class="dnim" src="art/ui/again_dn.webp" alt=""></button><button class="ib artbtn " id="change" aria-label="Change difficulty"><img class="up" src="art/ui/change_up.webp" alt=""><img class="dnim" src="art/ui/change_dn.webp" alt=""></button></div></div>
 </div>
 
 <script>
@@ -172,7 +179,11 @@ for(const t in TYPES)TYPES[t].segs=TYPES[t].br?[[0,1],[0,2],[0,3]]:[[0,1],[1,2],
 const PIECES='IOTSZJL'.split('');
 /* The ghost: a special piece earned by squashing heads. It floats through the stack; press Drop to BOO and scare off everything in the 3x3 around it. */
 TYPES.G={n:1,c:[[0,0]],col:'#EEF0FF',segs:[]};
-const GHOST_EVERY=25;
+/* Difficulty (GEAUX, Dec 14): speed ramps r0 -> r20 rows/s evenly to level 20; lock = ms a landed piece waits; ghost = noggins to call the Bandit; mul = score multiplier; junk = rising junk rows (SQUOBLITERATD), every 30 s at level 1 down to 8 s at level 20. */
+const DIFFS={squishd:{n:'SQUISHD',r0:1,r20:7,lock:800,ghost:15,mul:.5,junk:0},squashd:{n:'SQUASHD',r0:1.5,r20:11.5,lock:500,ghost:25,mul:1,junk:0},squob:{n:'SQUOBLITERATD',r0:3.5,r20:20,lock:300,ghost:40,mul:2,junk:1}};
+let mode='squashd';try{const m=localStorage.getItem('squashd-mode');if(DIFFS[m])mode=m}catch(e){}
+let D=DIFFS[mode],junkT=0;const sc=x=>Math.round(x*D.mul);
+const GHOST_EVERY=()=>D.ghost;
 /* Ghost #3415 (Mr.BuiltInThe80s), the bandit: sneaking while you steer him, BOO when he goes off. */
 /* ---------- loading: nothing starts until every picture and font is in, so no one ever sees placeholder shapes ---------- */
 const LOADS=[];let READY=false;
@@ -287,7 +298,7 @@ function face(g,r,f,col){const st=f.st,lw=Math.max(2,r*.13);g.lineWidth=lw;g.str
 /* ---------- game state ---------- */
 /* Fall speed: 800 ms a row at level 1, a little faster each level, top speed (70 ms) at level 20, the last level. */
 /* Even ramp (GEAUX, Dec 12): every level adds the same speed, 1.5 rows/s at level 1 up to 11.5 at level 20 (top speed). */
-const MAX_LEVEL=20,fallMs=()=>1000/(1.5+(Math.min(level,MAX_LEVEL)-1)*10/19);
+const MAX_LEVEL=20,fallMs=()=>1000/(D.r0+(Math.min(level,MAX_LEVEL)-1)*(D.r20-D.r0)/19);
 let grid,groups,bag,queue,cur,score,lines,level,over=0,paused=0,started=0,clearing=null,dropT,lockT,lockMoves,combo,best=0,shake=0,das=0,dasT=0,
  badges={},squishes=0,gcombos=0,meter=0,booing=null,gOut=null,laughT=0,overT=0,ovTimer=0,canNew=1,save={squashed:0,bestLevel:0},gid=0,ghost=[],flashT=0;
 try{best=+localStorage.getItem('squashd-best')||0}catch(e){}
@@ -302,31 +313,40 @@ const headOf=g=>g.cells[g.head];
 const headCells=g=>PART[g.t]?g.cells.filter(c=>c.s===0):g.t==='O'&&g.cells.length===4&&g.head===0?[g.cells[0],g.cells[1]]:[headOf(g)];
 const isHead=(g,x,y)=>headCells(g).some(h=>h.x===x&&h.y===y);
 function start(){if(!READY)return;clearTimeout(ovTimer);bq.length=0;document.body.classList.add('playing');grid=[...Array(ROWS)].map(()=>Array(COLS).fill(null));groups=[];bag=[];queue=[];for(let i=0;i<3;i++)queue.push(draw7());
- score=lines=squishes=meter=gcombos=0;mPos=0;booing=null;level=1;over=0;overT=0;paused=0;combo=-1;clearing=null;badges={};parts.length=pops.length=0;started=1;spawn();showOv(null);initAudio()}
+ D=DIFFS[mode];junkT=0;score=lines=squishes=meter=gcombos=0;mPos=0;booing=null;level=1;over=0;overT=0;paused=0;combo=-1;clearing=null;badges={};parts.length=pops.length=0;started=1;spawn();showOv(null);initAudio()}
 function spawn(){const t=queue.shift();queue.push(draw7());const n=TYPES[t].n;
  cur={t,r:0,ra:0,va:0,x:t==='G'?4:n==2?4:3,y:t==='G'?TOP:1,born:performance.now()};cur.vx=cur.x;cur.vy=cur.y-1;dropT=lockT=lockMoves=0;if(!fits(cur,0,cur.x,cur.y))gameOver()}
 function lockReset(){if(onGround()&&lockMoves<15){lockT=0;lockMoves++}}
 function move(dx){if(cur&&fits(cur,cur.r,cur.x+dx,cur.y)){cur.x+=dx;sfx('move');lockReset();return 1}}
 function rotate(dir){if(!cur||cur.t==='G')return;const nr=(cur.r+dir+4)%4;for(const[dx,dy]of[[0,0],[-1,0],[1,0],[0,-1],[-2,0],[2,0],[-1,-1],[1,-1]])
  if(fits(cur,nr,cur.x+dx,cur.y+dy)){cur.r=nr;cur.ra+=dir;cur.x+=dx;cur.y+=dy;sfx('spin');lockReset();return}}
-function softDrop(){if(cur&&fits(cur,cur.r,cur.x,cur.y+1)){cur.y++;score+=1;dropT=0;return 1}}
-function hardDrop(){if(!cur)return;if(cur.t==='G')return boo();let n=0;while(fits(cur,cur.r,cur.x,cur.y+1)){cur.y++;n++}score+=n*2;shake=Math.min(9,3+n*.35);lock()}
+function softDrop(){if(cur&&fits(cur,cur.r,cur.x,cur.y+1)){cur.y++;score+=sc(1);dropT=0;return 1}}
+function hardDrop(){if(!cur)return;if(cur.t==='G')return boo();let n=0;while(fits(cur,cur.r,cur.x,cur.y+1)){cur.y++;n++}score+=sc(n*2);shake=Math.min(9,3+n*.35);lock()}
 function lock(){if(cur.t==='G')return boo();const cs=cellsOf(cur);if(cs.some(c=>c.y<TOP))return gameOver();
  const g={id:++gid,bx:cur.x,by:cur.y,r:cur.r,t:cur.t,col:TYPES[cur.t].col,cells:cs.map(c=>({x:c.x,y:c.y,s:c.s})),segs:TYPES[cur.t].segs,head:0,dy:0,squishT:0,popT:0,land:.25,blink:Math.random()*3};
  let sq=0;const hit=new Set();for(const c of g.cells){const b=c.y+1<ROWS&&grid[c.y+1][c.x];if(b&&b.g!==g&&!hit.has(b.g)&&isHead(b.g,c.x,c.y+1)){hit.add(b.g);b.g.squishT=.8;sq++;stars(c.x,c.y+1)}}
  for(const c of g.cells)grid[c.y][c.x]={g,s:c.s};groups.push(g);cur=null;canHold=1;
  if(sq){sfx('squish');haptic([30])}else sfx('lock');
  if(!checkLines()){combo=-1;spawn()}}
+/* SQUOBLITERATD junk: the whole stack rises one row and a row of leftover Nibble blocks (no heads, one gap) comes up from the floor. */
+function riseJunk(){for(let x=0;x<COLS;x++)if(grid[TOP][x])return gameOver();
+ const gap=Math.floor(Math.random()*COLS),T='ZOIJSTL';
+ for(const g of groups){for(const c of g.cells)c.y--;if(g.by!=null)g.by--;g.dy=(g.dy||0)+1}
+ for(let x=0;x<COLS;x++){if(x===gap)continue;const t=T[Math.floor(Math.random()*7)],ns=TYPES[t].c.length,s=1+Math.floor(Math.random()*(ns-1));
+  groups.push({id:++gid,bx:null,by:null,r:Math.floor(Math.random()*4),t,col:TYPES[t].col,cells:[{x,y:ROWS-1,s}],segs:[],head:0,dy:1,squishT:0,popT:0,land:0,blink:9})}
+ grid=[...Array(ROWS)].map(()=>Array(COLS).fill(null));for(const g of groups)for(const c of g.cells)grid[c.y][c.x]={g,s:c.s};
+ if(cur){if(!fits(cur,cur.r,cur.x,cur.y)){if(fits(cur,cur.r,cur.x,cur.y-1)){cur.y--;cur.vy--}else return gameOver()}}
+ shake=Math.max(shake,4);sfx('lock');haptic([20])}
 /* Bandit meter: +1 for every noggin (a head zapped by a line clear); 25 calls the Bandit. */
-function addMeter(n){meter+=n;if(meter>=GHOST_EVERY){meter-=GHOST_EVERY;if(queue[0]!=='G')queue.unshift('G');pop('Bandit next!',COLS/2,6,'#DDE0FF',1)}}
+function addMeter(n){meter+=n;if(meter>=GHOST_EVERY()){meter-=GHOST_EVERY();if(queue[0]!=='G')queue.unshift('G');pop('Bandit next!',COLS/2,6,'#DDE0FF',1)}}
 function checkLines(gh){const full=[];for(let y=0;y<ROWS;y++)if(grid[y].every(Boolean))full.push(y);
  if(full.length){let hz=0;const nog=new Set();for(const y of full){let any=0;for(let x=0;x<COLS;x++){if(isHead(grid[y][x].g,x,y)){any=1;nog.add(grid[y][x].g)}}hz+=any}/*meter counts noggins (GEAUX, Dec 12)*/
   /* noggins: each Nibble whose head is zapped by the clear (GEAUX, Dec 10: not for landing on a head) */
-  if(nog.size){const nh=nog.size;squishes+=nh;nogT=performance.now();score+=25*nh;addMeter(nh);const py=Math.max(1,full[0]-TOP-1.7);setTimeout(()=>pop((nh>1?'NOGGINS! \u00d7'+nh:'NOGGIN!')+' +'+25*nh,COLS/2,py,YEL,.75),250);}clearing={rows:full,t:0,gh};combo++;const n=full.length;
+  if(nog.size){const nh=nog.size;squishes+=nh;nogT=performance.now();const np=sc(25*nh);score+=np;addMeter(nh);const py=Math.max(1,full[0]-TOP-1.7);setTimeout(()=>pop((nh>1?'NOGGINS! \u00d7'+nh:'NOGGIN!')+' +'+np,COLS/2,py,YEL,.75),250);}clearing={rows:full,t:0,gh};combo++;const n=full.length;
   for(const y of full)for(let x=0;x<COLS;x++)burst(x,y,grid[y][x].g.col);
   if(CALL[n])pop(CALL[n],COLS/2,full[0]-TOP-.3,n==4?YEL:CREAM,n==4?1.5:1.1);if(gh){const fy=full[0]-TOP-2.2;setTimeout(()=>{pop('Bandit combo!',COLS/2,fy,'#DDE0FF',1.15);sfx('boo')},450)}else if(combo>0)pop('Combo ×'+(combo+1),COLS/2,full[0]-TOP+1.1,CREAM,.75);
   sfx(n==4?'four':'clear');haptic(n==4?[60,40,60,40,120]:[40]);shake=n==4?13:5;
-  const lp=([0,100,300,500,800][n]+Math.max(0,combo)*50)*level*(gh?2:1);score+=lp;if(gh){gcombos++;pop('×2  +'+lp.toLocaleString(),COLS/2,full[0]-TOP+1.1,YEL,.8)}
+  const lp=([0,100,300,500,800][n]+Math.max(0,combo)*50)*level*(gh?2:1);const lp2=sc(lp);score+=lp2;if(gh){gcombos++;pop('×2  +'+lp2.toLocaleString(),COLS/2,full[0]-TOP+1.1,YEL,.8)}
   return 1}return 0}
 let canHold=1;
 /* Line clear: every body touching a cleared row loses those cells. What's left splits into
@@ -344,12 +364,12 @@ function rebuild(gone,shiftOf){const ng=[];
  groups=ng;grid=[...Array(ROWS)].map(()=>Array(COLS).fill(null));for(const g of groups)for(const c of g.cells)grid[c.y][c.x]={g,s:c.s}}
 function boo(){const gx=cur.x,gy=cur.y,set=new Set();
  for(let y=gy-1;y<=gy+1;y++)for(let x=gx-1;x<=gx+1;x++)if(x>=0&&x<COLS&&y>=0&&y<ROWS&&grid[y][x])set.add(x+','+y);
- booing={set,t:0,x:gx,y:gy};cur=null;const n=set.size,pts=n*20*level;score+=pts;pop('BOO!',gx+.5,gy-TOP-.6,'#DDE0FF',1.4);if(n)pop('+'+pts,gx+.5,gy-TOP+.8,CREAM,.75);
+ booing={set,t:0,x:gx,y:gy};cur=null;const n=set.size,pts=sc(n*20*level);score+=pts;pop('BOO!',gx+.5,gy-TOP-.6,'#DDE0FF',1.4);if(n)pop('+'+pts,gx+.5,gy-TOP+.8,CREAM,.75);
  for(const k of set){const[x,y]=k.split(',').map(Number);burst(x,y,'#F2F3FF')}sfx('boo');haptic([50,30,90]);shake=7}
 function finishBoo(){const set=booing.set,bx0=booing.x;/* the 3 columns under the Ghost close up: every cell in them drops straight down until nothing is under it but floor or other critters; bodies that straddle the edge split into whole critters */
  const drop={};for(let x=bx0-1;x<=bx0+1;x++){if(x<0||x>=COLS)continue;let t=ROWS-1;for(let y=ROWS-1;y>=0;y--)if(grid[y][x]&&!set.has(x+','+y)){drop[x+','+y]=t-y;t--}}
  gOut={x:booing.x,y:booing.y,t0:performance.now()};rebuild(c=>set.has(c.x+','+c.y),c=>drop[c.x+','+c.y]||0);booing=null;sfx('lock');
- if(!groups.length&&set.size){const b=800*level;score+=b;pop('All Clear!',COLS/2,8,YEL,1.6);pop('+'+b.toLocaleString(),COLS/2,9.6,CREAM,.9);flashT=1;sfx('four');badge('all-clear');badge('genius')}
+ if(!groups.length&&set.size){const b=sc(800*level);score+=b;pop('All Clear!',COLS/2,8,YEL,1.6);pop('+'+b.toLocaleString(),COLS/2,9.6,CREAM,.9);flashT=1;sfx('four');badge('all-clear');badge('genius')}
  if(!checkLines(1))spawn()}
 /* After a BOO, bodies above the hole fall into it as whole critters, and anything resting on them follows. */
 function settle(gx){const occ=(x,y,g)=>{const r=grid[y]&&grid[y][x];return r&&r.g!==g};
@@ -363,21 +383,21 @@ function settle(gx){const occ=(x,y,g)=>{const r=grid[y]&&grid[y][x];return r&&r.
  if(moved)sfx('lock')}
 function finishClear(){const rows=clearing.rows;rebuild(c=>rows.includes(c.y),c=>rows.filter(r=>r>c.y).length);
  lines+=rows.length;linesT=performance.now();laughT=.9;
- if(!groups.length){const b=[0,800,1200,1800,2000][rows.length]*level;score+=b;pop('All Clear!',COLS/2,8,YEL,1.6);pop('+'+b.toLocaleString(),COLS/2,9.6,CREAM,.9);flashT=1;shake=12;sfx('four');setTimeout(()=>sfx('level'),350);haptic([80,40,80,40,160]);badge('all-clear');if(clearing.gh)badge('genius');badge('all-clear')}const nl=1+Math.floor(lines/10);
- if(nl>level){level=nl;flashT=.8;pop(level===MAX_LEVEL?'Top speed!':'Level '+level,COLS/2,9,YEL,1.3);sfx('level');nt({type:'level',level:'level-'+level});if(level>=20)badge('level-20');if(level>=50)badge('level-50');checkScoreBadges()}
+ if(!groups.length){const b=sc([0,800,1200,1800,2000][rows.length]*level);score+=b;pop('All Clear!',COLS/2,8,YEL,1.6);pop('+'+b.toLocaleString(),COLS/2,9.6,CREAM,.9);flashT=1;shake=12;sfx('four');setTimeout(()=>sfx('level'),350);haptic([80,40,80,40,160]);badge('all-clear');if(clearing.gh)badge('genius');badge('all-clear')}const nl=1+Math.floor(lines/10);
+ if(nl>level){level=nl;flashT=.8;pop(level===MAX_LEVEL?'Top speed!':'Level '+level,COLS/2,9,YEL,1.3);sfx('level');nt({type:'level',level:'level-'+level});if(level>=20)badge('level-20');if(mode==='squob'&&level>=15)badge('squobliteratr');if(level>=50)badge('level-50');checkScoreBadges()}
  checkScoreBadges();clearing=null;spawn()}
 function gameOver(){if(over)return;checkScoreBadges();document.body.classList.remove('playing');over=1;overT=0;cur=null;canNew=0;sfx('over');haptic([120,60,200]);
  if(score>best){best=score;try{localStorage.setItem('squashd-best',best)}catch(e){}}
  save.squashed+=squishes;save.bestLevel=Math.max(save.bestLevel,level);
  nt({type:'score',score});nt({type:'stat',id:'squashed',value:save.squashed,label:'Noggins'});post({type:'nibbles-save',data:save});
- $('fScore').textContent=score.toLocaleString();$('fLevel').textContent=level;$('fLines').textContent=lines;$('fBest').textContent=best.toLocaleString();$('fSq').textContent=squishes;$('fGc').textContent=gcombos;
+ $('fScore').textContent=score.toLocaleString();$('fLevel').textContent=level;$('fLines').textContent=lines;$('fBest').textContent=best.toLocaleString();$('fSq').textContent=squishes;$('fGc').textContent=gcombos;$('fMode').textContent=D.n;
  ovTimer=setTimeout(()=>badgeMoment(()=>{showOv('cardOver');fitStrip();setTimeout(()=>canNew=1,700)}),1100)}
 /* the six badges (GEAUX, Dec 10): head-hunter, all-clear, genius, level-20, level-50, millionaire */
 function checkScoreBadges(){if(score>=1e6)badge('millionaire');if((save.squashed||0)+squishes>=10000)badge('head-hunter')}
-const BADGES={'head-hunter':'Head Hunter','all-clear':'All Clear','genius':'Genius','level-20':'XX','level-50':'Elite','millionaire':'Millionaire'};
+const BADGES={'head-hunter':'Head Hunter','all-clear':'All Clear','genius':'Genius','level-20':'XX','level-50':'Elite','millionaire':'Millionaire','squobliteratr':'SQUOBLITERATR'};
 for(const id in BADGES){const im=trk(new Image());im.src='art/badges/'+id+'.webp'}
 const bq=[];
-const BWHAT={'head-hunter':'10,000 noggins zapped.','all-clear':'You cleared the floor.','genius':'The Bandit cleared the floor.','level-20':'You made it to level 20.','level-50':'You made it to level 50.','millionaire':'A million points in one run.'};
+const BWHAT={'head-hunter':'10,000 noggins zapped.','all-clear':'You cleared the floor.','genius':'The Bandit cleared the floor.','level-20':'You made it to level 20.','level-50':'You made it to level 50.','millionaire':'A million points in one run.','squobliteratr':'Level 15 on SQUOBLITERATD.'};
 /* the badge moment (GEAUX, Dec 10): after the run, before the end card, each badge drops in spinning like a coin and lands */
 $('bSpark').innerHTML=[0,1,2,3,4,5,6,7].map(k=>{const a=k*Math.PI/4+.3,d=130+(k%2)*40;return `<img src="art/fx/sparkle.webp" alt="" style="--x:${Math.cos(a)*d}px;--y:${Math.sin(a)*d}px">`}).join('');
 function badgeMoment(done){if(!bq.length)return done();const id=bq.shift(),st=$('cardBadge');
@@ -406,10 +426,11 @@ function update(dt){
  if(booing){if((booing.t+=dt)>.5)finishBoo();return}
  if(clearing){if((clearing.t+=dt)>.36)finishClear();return}
  if(!cur)return;
+ if(D.junk){junkT+=dt;if(junkT>=60/(2+(Math.min(level,MAX_LEVEL)-1)*5.5/19)){junkT=0;riseJunk();if(over||!cur)return}}
  const dir=(held.ArrowRight||held.KeyD?1:0)-(held.ArrowLeft||held.KeyA?1:0);
  if(dir&&dir===das){dasT+=dt;while(dasT>.21){if(!move(dir)){dasT=.16;break}dasT-=.05}}else{das=dir;dasT=0}
  const down=held.ArrowDown||held.KeyS,gv=cur.t==='G'?(down?40:Math.max(320,fallMs())):down?40:fallMs();
- if(onGround()){if((lockT+=dt*1000)>(cur.t==='G'?250:tp?1000:500))lock()}else if((dropT+=dt*1000)>=gv){dropT=0;cur.y++;if(down)score++}
+ if(onGround()){if((lockT+=dt*1000)>(cur.t==='G'?250:tp?D.lock*2:D.lock))lock()}else if((dropT+=dt*1000)>=gv){dropT=0;cur.y++;if(down)score+=sc(1)}
  if(cur){cur.vx+=(cur.x-cur.vx)*Math.min(1,dt*26);cur.vy+=(cur.y-cur.vy)*Math.min(1,dt*30);cur.va+=(cur.ra-cur.va)*Math.min(1,dt*22)}}
 /* ---------- layout & drawing ---------- */
 const cv=$('cv'),cx=cv.getContext('2d');let W,H,dpr,Lc,bx,by,land;const card={};
@@ -489,7 +510,7 @@ function ghostIcon(x,y,h){const full=queue&&queue[0]==='G';if(gdraw(cx,full?'rea
 /* shrink big art in halving steps so small copies stay crisp and smooth */
 function smooth(im,th){th=Math.max(8,Math.round(th));const c=im._sm||(im._sm={});if(c[th])return c[th];let src=im,w=im.width,h=im.height;const tw=Math.round(w*th/h);while(h/2>th){const t=document.createElement('canvas');t.width=Math.round(w/2);t.height=Math.round(h/2);const g=t.getContext('2d');g.imageSmoothingQuality='high';g.drawImage(src,0,0,t.width,t.height);src=t;w=t.width;h=t.height}const o=document.createElement('canvas');o.width=tw;o.height=th;const g=o.getContext('2d');g.imageSmoothingQuality='high';g.drawImage(src,0,0,tw,th);return c[th]=o}
 /* Ghost meter: a square that fills with gold from the bottom up, the bandit inside; when he's next he comes alive */
-function ghostBox(x,y,w,h,r){const full=queue&&queue[0]==='G',q=full?1:Math.min(1,(meter||0)/GHOST_EVERY);
+function ghostBox(x,y,w,h,r){const full=queue&&queue[0]==='G',q=full?1:Math.min(1,(meter||0)/GHOST_EVERY());
  cx.save();cx.beginPath();cx.roundRect(x,y,w,h,r);cx.clip();cx.fillStyle='#EFE6CF';cx.fillRect(x,y,w,h);if(q>0){cx.fillStyle='#8DB6FF';cx.fillRect(x,y+h-h*q,w,h*q)}
  ghostIcon(x+w/2,y+h/2,Math.min(h,w)*.74);cx.restore()}
 /* a card that fills with yellow from the bottom as you near the next level */
@@ -500,7 +521,7 @@ let nogT=-1e9,linesT=-1e9;
 function nogText(t,x,y,T=nogT){const e=(performance.now()-T)/1000;if(e<.8&&Math.floor(e*8)%2===0){cx.save();cx.lineJoin='round';cx.lineWidth=Math.max(3,parseFloat(cx.font)*.18);cx.strokeStyle=INK;cx.strokeText(t,x,y);cx.fillStyle=YEL;cx.fillText(t,x,y);cx.restore()}else{cx.fillStyle=INK;cx.fillText(t,x,y)}}
 const NOGIMG=trk(new Image());NOGIMG.src='art/wolf/face_over.webp';
 function nogHead(x,y,h){if(!(NOGIMG.complete&&NOGIMG.naturalWidth))return 0;const w=NOGIMG.naturalWidth*h/NOGIMG.naturalHeight;cx.drawImage(smooth(NOGIMG,h*(devicePixelRatio||1)),x,y-h/2,w,h);return w}
-function hudBar(){const B=card.bar,lv=level||1,prog=((lines||0)%10)/10,q=Math.min(1,(meter||0)/GHOST_EVERY);
+function hudBar(){const B=card.bar,lv=level||1,prog=((lines||0)%10)/10,q=Math.min(1,(meter||0)/GHOST_EVERY());
  rr(B.x,B.y,B.w,B.h,16,CREAM,4,5);
  const ws=[.27,.17,.17,.17,.22],xs=[];let x=B.x;for(const w of ws){xs.push(x);x+=B.w*w}
  /* level segment in yellow */
@@ -548,10 +569,15 @@ function hud(){if(card.bar)return hudBar();if(card.panel)return hudPanel();const
  rr(N.x,N.y,N.w,N.h,18,CREAM,4,5);cx.fillStyle=INK;cx.font=lab(13);cx.fillText('NEXT',N.x+12,N.y+20);
  if(started&&queue){const ih=(N.h-28)/N.n;for(let i=0;i<N.n;i++)preview(queue[i],N.x+10,N.y+24+i*ih,N.w-20,ih-6)}}
 /* ---------- input ---------- */
+/* Menus with the keyboard or the arcade pad: arrows pick a button, Space / Enter presses it. */
+let kbd=0;function menuKey(code){const id=['cardDiff','cardOver','cardStart','cardCredits','cardBadge'].find(c=>!$(c).hidden);if(!id||$('ov').hidden)return;
+ if(id==='cardOver'&&!canNew)return;const bs=[...$(id).querySelectorAll('.artbtn,.btn')].filter(b=>!b.disabled&&b.offsetParent);if(!bs.length)return;
+ let i=bs.findIndex(b=>b.classList.contains('sel'));const base=id==='cardDiff'?['squishd','squashd','squob'].indexOf(mode):0;
+ if(/Arrow(Up|Down|Left|Right)|Key[WASD]/.test(code)){const d=/Up|Left|KeyW|KeyA/.test(code)?-1:1;i=((i<0?base:i)+d+bs.length)%bs.length;kbd=1;bs.forEach((b,k)=>b.classList.toggle('sel',k===i));return}
+ if(code==='Space'||code==='Enter'){(i<0?bs[base]:bs[i]).click()}}
 function onKey(code,down){if(down&&held[code])return;held[code]=down;if(!down)return;initAudio();
  if(code==='KeyM'){muted=!muted;if(started)pop(muted?'Sound off':'Sound on',COLS/2,10,CREAM,.8);return}
- if(over){if(canNew&&!$('cardOver').hidden&&code==='Enter')start();return}
- if(!started){if(code==='Space'||code==='Enter')start();return}
+ if(over||!started){menuKey(code);return}
  if(code==='Escape'||code==='KeyP'){setPause(!paused);return}if(paused||!cur||clearing)return;
  switch(code){case'ArrowLeft':case'KeyA':move(-1);das=-1;dasT=0;break;case'ArrowRight':case'KeyD':move(1);das=1;dasT=0;break;
   case'ArrowUp':case'KeyX':case'KeyW':rotate(1);break;case'KeyZ':case'ControlLeft':rotate(-1);break;
@@ -629,14 +655,19 @@ function $(id){return document.getElementById(id)}
 function fitStrip(){{const e=$('fScore');e.style.fontSize='';let fs=parseFloat(getComputedStyle(e).fontSize);const mw=e.parentElement.clientWidth-60;while(e.offsetWidth>mw&&fs>24){fs-=2;e.style.fontSize=fs+'px'}}const fit=el=>{el.style.fontSize='';let fs=parseFloat(getComputedStyle(el).fontSize);const box=el.parentElement.clientWidth-6;while(el.scrollWidth>box&&fs>8){fs-=.5;el.style.fontSize=fs+'px'}return fs};
  /* labels shrink together so they match; each number shrinks on its own (only a huge high score ever needs to) */
  const ls=[...document.querySelectorAll('.strip span')];const m=Math.min(...ls.map(fit));for(const el of ls)el.style.fontSize=m+'px';for(const el of document.querySelectorAll('.strip b'))fit(el)}
-function showOv(id){$('ov').hidden=!id;for(const c of['cardStart','cardPause','cardOver','cardCredits','cardBadge'])$(c).hidden=c!==id;if(id){const f=$(id).querySelector('.btn,.artbtn');f&&f.focus({preventScroll:true})}}
+function showOv(id){$('ov').hidden=!id;for(const b of document.querySelectorAll('.sel'))b.classList.remove('sel');for(const c of['cardStart','cardPause','cardOver','cardCredits','cardBadge','cardDiff'])$(c).hidden=c!==id;if(id){const f=$(id).querySelector('.btn,.artbtn');f&&f.focus({preventScroll:true})}}
 function buildCast(){if(!$('cast'))return;$('cast').innerHTML=PIECES.map(t=>`<canvas data-t="${t}" width="120" height="120"></canvas>`).join('')+'<canvas data-t="G" width="120" height="120"></canvas>';
  const sts=['look','laugh','worry','grump','look','surprise','laugh'];let i=0;
  for(const c of $('cast').querySelectorAll('canvas')){if(c.dataset.t==='G'){spook(c.getContext('2d'),60,60,84);continue}const d=TYPES[c.dataset.t],g=c.getContext('2d'),xs=d.c.map(a=>a[0]),ys=d.c.map(a=>a[1]),x0=Math.min(...xs),y0=Math.min(...ys),cw=Math.max(...xs)-x0+1,ch=Math.max(...ys)-y0+1,k=Math.min(108/cw,108/ch,52);
   const ox=(120-cw*k)/2,oy=(120-ch*k)/2;if(drawArt(g,c.dataset.t,ox-x0*k,oy-y0*k,0,k)){i++;continue}critter(g,d.c.map(([a,b])=>[ox+(a-x0+.5)*k,oy+(b-y0+.5)*k]),d.segs,0,d.col,k,{st:sts[i++],lx:.3,ly:-.6},{ball:d.ball,skin:skinImg[c.dataset.t]&&SKIN[c.dataset.t],img:skinImg[c.dataset.t]})}}
 for(const b of document.querySelectorAll('.artbtn')){b.addEventListener('pointerdown',()=>{if(b.disabled)return;b.classList.add('dn');b._t=performance.now()});
  const up=()=>setTimeout(()=>b.classList.remove('dn'),Math.max(0,90-(performance.now()-(b._t||0))));for(const ev of['pointerup','pointercancel','pointerleave'])b.addEventListener(ev,up)}
-$('play').onclick=start;$('credits').onclick=()=>{castGo(0);showOv('cardCredits')};$('credBack').onclick=()=>showOv('cardStart');
+/* Difficulty: PLAY opens the picker; AGAIN replays the same one, CHANGE opens the picker. The pick is remembered. */
+function openDiff(){showOv('cardDiff');const b=$({squishd:'dSquishd',squashd:'dSquashd',squob:'dSquob'}[mode]);for(const x of document.querySelectorAll('#cardDiff .artbtn'))x.classList.toggle('sel',x===b&&kbd)}
+function pickMode(m){mode=m;D=DIFFS[m];try{localStorage.setItem('squashd-mode',m)}catch(e){}start()}
+$('dSquishd').onclick=()=>pickMode('squishd');$('dSquashd').onclick=()=>pickMode('squashd');$('dSquob').onclick=()=>pickMode('squob');
+$('diffBack').onclick=()=>showOv(over?'cardOver':'cardStart');$('change').onclick=()=>{if(canNew)openDiff()};
+$('play').onclick=()=>{if(READY)openDiff()};$('credits').onclick=()=>{castGo(0);showOv('cardCredits')};$('credBack').onclick=()=>showOv('cardStart');
 /* credits: the cast, one real Nibble at a time (arrows, dots or swipe) */
 const CAST=[{"id": "5487", "n": "WOLF", "o": "Old Burnt Turn Slick"}, {"id": "3129", "n": "BEAR", "o": "Cleeroy"}, {"id": "2650", "n": "GECKO", "o": "Charles"}, {"id": "6977", "n": "GNOME", "o": "Host"}, {"id": "5707", "n": "RACCOON", "o": "CD"}, {"id": "8819", "n": "BEAVER", "o": "Dareu2"}, {"id": "3127", "n": "COCK", "o": "Bagel"}, {"id": "3415", "n": "GHOST", "o": "Mr.BuiltInThe80s"}];let castI=0;for(const c of CAST){const im=trk(new Image());im.src='art/cast/'+c.id+'.webp'}
 $('cDots').innerHTML=CAST.map(()=>'<i></i>').join('');
