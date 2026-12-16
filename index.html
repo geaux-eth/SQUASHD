@@ -95,7 +95,7 @@ html,body{margin:0;height:100%;height:100dvh;overflow:hidden;background:var(--bg
 #resume{color:#fff;-webkit-text-stroke:1.2px var(--ink);paint-order:stroke fill;text-shadow:0 2px 0 var(--ink),0 3px 0 var(--ink)}
 #cardPause .row .btn{min-width:150px}
 #cardStart .credlink{margin-top:16px;background:none;border:0;padding:8px 14px;font:20px/1 var(--small);letter-spacing:.06em;color:var(--ink);cursor:pointer}
-#cardCredits{max-height:calc(100vh - 24px);overflow:auto;padding-top:18px;padding-bottom:18px}
+#cardCredits{padding-top:18px;padding-bottom:18px}
 #cardCredits .plogo{display:block;width:calc(min(62vw,230px) + 114px);max-width:100%;margin:0 auto 14px}
 #cardCredits .shtitle{font:36px/1 var(--display);letter-spacing:.04em;margin:2px 0 12px;color:var(--yel);-webkit-text-stroke:2.5px var(--ink);paint-order:stroke fill;text-shadow:0 4px 0 var(--ink);text-transform:uppercase}
 .crd{display:grid;grid-template-columns:auto auto;gap:3px 10px;text-align:left;margin:0 auto 16px;width:fit-content;max-width:100%;align-items:baseline}
@@ -391,7 +391,7 @@ function gameOver(){if(over)return;checkScoreBadges();document.body.classList.re
  save.squashed+=squishes;save.bestLevel=Math.max(save.bestLevel,level);
  nt({type:'score',score});nt({type:'stat',id:'squashed',value:save.squashed,label:'Noggins'});post({type:'nibbles-save',data:save});
  $('fScore').textContent=score.toLocaleString();$('fLevel').textContent=level;$('fLines').textContent=lines;$('fBest').textContent=best.toLocaleString();$('fSq').textContent=squishes;$('fGc').textContent=gcombos;$('fMode').textContent=D.n;
- ovTimer=setTimeout(()=>badgeMoment(()=>{showOv('cardOver');fitStrip();setTimeout(()=>canNew=1,700)}),1100)}
+ ovTimer=setTimeout(()=>badgeMoment(()=>{showOv('cardOver');fitStrip();fitCard();setTimeout(()=>canNew=1,700)}),1100)}
 /* the six badges (GEAUX, Dec 10): head-hunter, all-clear, genius, level-20, level-50, millionaire */
 function checkScoreBadges(){if(score>=1e6)badge('millionaire');if((save.squashed||0)+squishes>=10000)badge('head-hunter')}
 const BADGES={'head-hunter':'Head Hunter','all-clear':'All Clear','genius':'Genius','level-20':'XX','level-50':'Elite','millionaire':'Millionaire','squobliteratr':'SQUOBLITERATR'};
@@ -528,10 +528,11 @@ function hudBar(){const B=card.bar,lv=level||1,prog=((lines||0)%10)/10,q=Math.mi
  cx.save();cx.beginPath();cx.rect(xs[1],B.y,B.w*ws[1],B.h);cx.clip();if(prog>0){cx.fillStyle=YEL;const hh=(B.h-4)*prog;cx.fillRect(xs[1],B.y+B.h-2-hh,B.w*ws[1],hh)}cx.restore();
  ghostBox(xs[3],B.y+2,B.w*ws[3],B.h-4,0);
  cx.strokeStyle=INK;cx.lineWidth=2.5;for(let k=1;k<5;k++){cx.beginPath();cx.moveTo(xs[k],B.y+2);cx.lineTo(xs[k],B.y+B.h-2);cx.stroke()}
- cx.fillStyle=INK;cx.textBaseline='alphabetic';const lt=B.y+17,vt=B.y+B.h-11;
- cx.textAlign='left';{const hw=nogHead(xs[0]+8,lt-4,16);cx.font=font(13);nogText('\u00d7'+(squishes||0),xs[0]+8+hw+4,lt);cx.fillStyle=INK}{const t=(score||0).toLocaleString(),mw=B.w*ws[0]-18;let fs=Math.min(26,B.h*.46);cx.font=font(fs);const m=cx.measureText(t).width;if(m>mw){fs*=mw/m;cx.font=font(fs)}cx.fillText(t,xs[0]+10,vt)}
- cx.textAlign='center';for(const[k,lb,v]of[[1,'LEVEL',lv],[2,'LINES',lines||0]]){const cxm=xs[k]+B.w*ws[k]/2;cx.font=lab(11);cx.fillText(lb,cxm,lt);cx.font=font(Math.min(22,B.h*.4));if(k===2){nogText(v.toLocaleString(),cxm,vt,linesT);cx.fillStyle=INK}else cx.fillText(v.toLocaleString(),cxm,vt,B.w*ws[k]-10)}
- cx.font=lab(11);cx.fillText('NEXT',xs[4]+B.w*ws[4]/2,lt);cx.textAlign='left';
+ /* labels shrink with the bar so nothing overlaps in a narrow frame (the arcade's portrait mode) */
+ cx.fillStyle=INK;cx.textBaseline='alphabetic';const lt=B.y+17,vt=B.y+B.h-11,K=Math.max(.6,Math.min(1,B.w/330));
+ cx.textAlign='left';{const hw=nogHead(xs[0]+6,lt-4,16*K);cx.font=font(13*K);nogText('\u00d7'+(squishes||0),xs[0]+6+hw+3,lt);cx.fillStyle=INK}{const t=(score||0).toLocaleString(),mw=B.w*ws[0]-18;let fs=Math.min(26,B.h*.46);cx.font=font(fs);const m=cx.measureText(t).width;if(m>mw){fs*=mw/m;cx.font=font(fs)}cx.fillText(t,xs[0]+10,vt)}
+ cx.textAlign='center';for(const[k,lb,v]of[[1,'LEVEL',lv],[2,'LINES',lines||0]]){const cxm=xs[k]+B.w*ws[k]/2;cx.font=lab(11*K);cx.fillText(lb,cxm,lt,B.w*ws[k]-6);cx.font=font(Math.min(22,B.h*.4));if(k===2){nogText(v.toLocaleString(),cxm,vt,linesT);cx.fillStyle=INK}else cx.fillText(v.toLocaleString(),cxm,vt,B.w*ws[k]-10)}
+ cx.font=lab(11*K);cx.fillText('NEXT',xs[4]+B.w*ws[4]/2,lt,B.w*ws[4]-6);cx.textAlign='left';
  if(started&&queue)preview(queue[0],xs[4]+8,B.y+21,B.w*ws[4]-16,B.h-26);
 }
 /* PC: one tall stats panel, the same height and style as the Next panel; sections split by ink lines */
@@ -655,7 +656,11 @@ function $(id){return document.getElementById(id)}
 function fitStrip(){{const e=$('fScore');e.style.fontSize='';let fs=parseFloat(getComputedStyle(e).fontSize);const mw=e.parentElement.clientWidth-60;while(e.offsetWidth>mw&&fs>24){fs-=2;e.style.fontSize=fs+'px'}}const fit=el=>{el.style.fontSize='';let fs=parseFloat(getComputedStyle(el).fontSize);const box=el.parentElement.clientWidth-6;while(el.scrollWidth>box&&fs>8){fs-=.5;el.style.fontSize=fs+'px'}return fs};
  /* labels shrink together so they match; each number shrinks on its own (only a huge high score ever needs to) */
  const ls=[...document.querySelectorAll('.strip span')];const m=Math.min(...ls.map(fit));for(const el of ls)el.style.fontSize=m+'px';for(const el of document.querySelectorAll('.strip b'))fit(el)}
-function showOv(id){$('ov').hidden=!id;for(const b of document.querySelectorAll('.sel'))b.classList.remove('sel');for(const c of['cardStart','cardPause','cardOver','cardCredits','cardBadge','cardDiff'])$(c).hidden=c!==id;if(id){const f=$(id).querySelector('.btn,.artbtn');f&&f.focus({preventScroll:true})}}
+/* Shrink the open card to fit the screen it's in (the arcade's portrait frame is short), so nothing is cut off. */
+function fitCard(){const id=['cardStart','cardPause','cardOver','cardCredits','cardBadge','cardDiff'].find(c=>!$(c).hidden);if(!id||$('ov').hidden)return;const c=$(id),o=$('ov');
+ c.style.zoom='';const cs=getComputedStyle(o),ah=o.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom),aw=o.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);
+ let z=1;for(let k=0;k<3;k++){const r=c.getBoundingClientRect(),f=Math.min(ah/r.height,aw/r.width);if(f>=.999)break;z*=f;c.style.zoom=z.toFixed(3)}}
+function showOv(id){$('ov').hidden=!id;for(const b of document.querySelectorAll('.sel'))b.classList.remove('sel');for(const c of['cardStart','cardPause','cardOver','cardCredits','cardBadge','cardDiff'])$(c).hidden=c!==id;if(id){const f=$(id).querySelector('.btn,.artbtn');f&&f.focus({preventScroll:true})};fitCard()}
 function buildCast(){if(!$('cast'))return;$('cast').innerHTML=PIECES.map(t=>`<canvas data-t="${t}" width="120" height="120"></canvas>`).join('')+'<canvas data-t="G" width="120" height="120"></canvas>';
  const sts=['look','laugh','worry','grump','look','surprise','laugh'];let i=0;
  for(const c of $('cast').querySelectorAll('canvas')){if(c.dataset.t==='G'){spook(c.getContext('2d'),60,60,84);continue}const d=TYPES[c.dataset.t],g=c.getContext('2d'),xs=d.c.map(a=>a[0]),ys=d.c.map(a=>a[1]),x0=Math.min(...xs),y0=Math.min(...ys),cw=Math.max(...xs)-x0+1,ch=Math.max(...ys)-y0+1,k=Math.min(108/cw,108/ch,52);
@@ -671,13 +676,13 @@ $('play').onclick=()=>{if(READY)openDiff()};$('credits').onclick=()=>{castGo(0);
 /* credits: the cast, one real Nibble at a time (arrows, dots or swipe) */
 const CAST=[{"id": "5487", "n": "WOLF", "o": "Old Burnt Turn Slick"}, {"id": "3129", "n": "BEAR", "o": "Cleeroy"}, {"id": "2650", "n": "GECKO", "o": "Charles"}, {"id": "6977", "n": "GNOME", "o": "Host"}, {"id": "5707", "n": "RACCOON", "o": "CD"}, {"id": "8819", "n": "BEAVER", "o": "Dareu2"}, {"id": "3127", "n": "COCK", "o": "Bagel"}, {"id": "3415", "n": "GHOST", "o": "Mr.BuiltInThe80s"}];let castI=0;for(const c of CAST){const im=trk(new Image());im.src='art/cast/'+c.id+'.webp'}
 $('cDots').innerHTML=CAST.map(()=>'<i></i>').join('');
-function castGo(i){castI=(i+CAST.length)%CAST.length;const c=CAST[castI];$('cImg').src='art/cast/'+c.id+'.webp';$('cName').textContent=c.n;$('cNum').textContent='#'+c.id;$('cOwn').textContent=c.o;[...$('cDots').children].forEach((d,k)=>d.classList.toggle('on',k===castI))}
+function castGo(i){castI=(i+CAST.length)%CAST.length;const c=CAST[castI];$('cImg').src='art/cast/'+c.id+'.webp';$('cName').textContent=c.n;$('cNum').textContent='#'+c.id;$('cOwn').textContent=c.o;[...$('cDots').children].forEach((d,k)=>d.classList.toggle('on',k===castI));const im=$('cImg');if(im.complete)fitCard();else im.onload=fitCard}
 $('cPrev').onclick=()=>castGo(castI-1);$('cNext').onclick=()=>castGo(castI+1);
 {let sx=null;$('cShow').addEventListener('pointerdown',e=>sx=e.clientX);$('cShow').addEventListener('pointerup',e=>{if(sx!==null&&Math.abs(e.clientX-sx)>30)castGo(castI+(e.clientX<sx?1:-1));sx=null})}
 $('again').onclick=()=>{if(canNew)start()};$('resume').onclick=()=>setPause(0);$('restart1').onclick=start;
 if(!padOn&&$('how'))$('how').textContent='← → move · ↑ or X spin · Z spin back · ↓ speed up · Space drop · P pause · M sound';
 grid=[...Array(ROWS)].map(()=>Array(COLS).fill(null));groups=[];
-buildCast();layout();addEventListener('resize',layout);
+buildCast();layout();addEventListener('resize',()=>{layout();fitCard()});
 {const pb=$('play');pb.disabled=true;
  /* end-card pictures too, so Game Over is ready the moment it's needed */
  for(const im of document.querySelectorAll('#cardOver img,.pad img,.artbtn img'))if(!im.complete)LOADS.push(new Promise(r=>{im.addEventListener('load',r,{once:true});im.addEventListener('error',r,{once:true})}));
