@@ -177,7 +177,7 @@ const TYPES={
  L:{n:3,c:[[0,0],[0,1],[0,2],[1,2]],col:'#FF9A1F'}};
 for(const t in TYPES)TYPES[t].segs=TYPES[t].br?[[0,1],[0,2],[0,3]]:[[0,1],[1,2],[2,3]];
 const PIECES='IOTSZJL'.split('');
-/* The ghost: a special piece earned by squashing heads. It floats through the stack; press Drop to BOO and scare off everything in the 3x3 around it. */
+/* The ghost: a special piece earned by squashing heads. It floats through the stack; press A or B (either rotate) to BOO and scare off everything in the 3x3 around it. */
 TYPES.G={n:1,c:[[0,0]],col:'#EEF0FF',segs:[]};
 /* Difficulty (GEAUX, Dec 14): speed ramps r0 -> r20 rows/s evenly to level 20; lock = ms a landed piece waits; ghost = noggins to call the Bandit; mul = score multiplier; junk = rising junk rows (SQUOBLITERATD), every 30 s at level 1 down to 8 s at level 20. */
 const DIFFS={squishd:{n:'SQUISHD',r0:1,r20:7,lock:800,ghost:15,mul:.5,junk:0},squashd:{n:'SQUASHD',r0:1.5,r20:11.5,lock:500,ghost:25,mul:1,junk:0},squob:{n:'SQUOBLITERATD',r0:3.5,r20:20,lock:300,ghost:40,mul:2,junk:1}};
@@ -318,7 +318,8 @@ function spawn(){const t=queue.shift();queue.push(draw7());const n=TYPES[t].n;
  cur={t,r:0,ra:0,va:0,x:t==='G'?4:n==2?4:3,y:t==='G'?TOP:1,born:performance.now()};cur.vx=cur.x;cur.vy=cur.y-1;dropT=lockT=lockMoves=0;if(!fits(cur,0,cur.x,cur.y))gameOver()}
 function lockReset(){if(onGround()&&lockMoves<15){lockT=0;lockMoves++}}
 function move(dx){if(cur&&fits(cur,cur.r,cur.x+dx,cur.y)){cur.x+=dx;sfx('move');lockReset();return 1}}
-function rotate(dir){if(!cur||cur.t==='G')return;const nr=(cur.r+dir+4)%4;for(const[dx,dy]of[[0,0],[-1,0],[1,0],[0,-1],[-2,0],[2,0],[-1,-1],[1,-1]])
+/* The Bandit can't spin, so either rotate button BOOs him where he floats (there's no drop button anymore). */
+function rotate(dir){if(!cur)return;if(cur.t==='G'){if(clearing||booing)return;return boo()}const nr=(cur.r+dir+4)%4;for(const[dx,dy]of[[0,0],[-1,0],[1,0],[0,-1],[-2,0],[2,0],[-1,-1],[1,-1]])
  if(fits(cur,nr,cur.x+dx,cur.y+dy)){cur.r=nr;cur.ra+=dir;cur.x+=dx;cur.y+=dy;sfx('spin');lockReset();return}}
 function softDrop(){if(cur&&fits(cur,cur.r,cur.x,cur.y+1)){cur.y++;score+=sc(1);dropT=0;return 1}}
 function hardDrop(){if(!cur)return;if(cur.t==='G')return boo();let n=0;while(fits(cur,cur.r,cur.x,cur.y+1)){cur.y++;n++}score+=sc(n*2);shake=Math.min(9,3+n*.35);lock()}
@@ -434,7 +435,8 @@ function update(dt){
  if(cur){cur.vx+=(cur.x-cur.vx)*Math.min(1,dt*26);cur.vy+=(cur.y-cur.vy)*Math.min(1,dt*30);cur.va+=(cur.ra-cur.va)*Math.min(1,dt*22)}}
 /* ---------- layout & drawing ---------- */
 const cv=$('cv'),cx=cv.getContext('2d');let W,H,dpr,Lc,bx,by,land;const card={};
-const padOn=!inM&&matchMedia('(pointer:coarse)').matches;document.body.classList.toggle('on',padOn);document.body.classList.toggle('machine',inM);
+/* No instant drop and no on-screen buttons of the game's own (GEAUX, Dec 16): it's played in the arcade, whose pad has A = rotate clockwise, B = rotate counter-clockwise, Down = fall faster. */
+const padOn=false;document.body.classList.toggle('on',padOn);document.body.classList.toggle('machine',inM);
 function layout(){W=innerWidth;H=innerHeight;dpr=Math.min(2,devicePixelRatio||1);cv.width=W*dpr;cv.height=H*dpr;
  /* pick whichever layout gives the bigger board: stats beside it (wide screens) or above it (tall screens) */
  {const avW=W-(padOn?104:0),side=Math.floor(Math.min((H-40)/20,(avW-2*(110+34))/10)),top=Math.floor(Math.min((H-14-56-14-(padOn?112:18)-22)/20,(W-34)/10));land=side>top}
@@ -582,7 +584,7 @@ function onKey(code,down){if(down&&held[code])return;held[code]=down;if(!down)re
  if(code==='Escape'||code==='KeyP'){setPause(!paused);return}if(paused||!cur||clearing)return;
  switch(code){case'ArrowLeft':case'KeyA':move(-1);das=-1;dasT=0;break;case'ArrowRight':case'KeyD':move(1);das=1;dasT=0;break;
   case'ArrowUp':case'KeyX':case'KeyW':rotate(1);break;case'KeyZ':case'ControlLeft':rotate(-1);break;
-  case'Space':hardDrop();break;case'ArrowDown':case'KeyS':softDrop();break}}
+  case'ArrowDown':case'KeyS':softDrop();break}}
 const KEYS=new Set(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Space']);
 addEventListener('keydown',e=>{if(KEYS.has(e.code))e.preventDefault();if(!e.repeat)onKey(e.code,1)});addEventListener('keyup',e=>onKey(e.code,0));
 for(const b of document.querySelectorAll('[data-k]')){const k=b.dataset.k,hold='hold' in b.dataset;
@@ -600,7 +602,7 @@ cv.addEventListener('pointermove',e=>{if(!tp||!cur||clearing)return;const st=Lc*
   if(Math.abs(dx)>st*1.1){tp.ax='h';tp.y=e.clientY}else{while(dy>Lc){softDrop();tp.y+=Lc;dy-=Lc;tp.moved=1}if(dy<0)tp.y=e.clientY}}
  if(tp.ax==='h'&&dy>Lc*1.4&&dy>Math.abs(dx)*1.5){tp.ax='v';tp.x=e.clientX}});
 cv.addEventListener('pointerup',e=>{if(!tp)return;const dt=performance.now()-tp.t,tx=e.clientX-tp.sx,ty=e.clientY-tp.sy;
- if(cur&&!clearing&&!over){if(dt<280&&tp.ax==='v'&&ty>Lc*2)hardDrop();else if(!tp.moved&&dt<320&&Math.hypot(tx,ty)<14)rotate(1)}tp=null});
+ if(cur&&!clearing&&!over){if(!tp.moved&&dt<320&&Math.hypot(tx,ty)<14)rotate(1)}tp=null});
 cv.addEventListener('pointercancel',()=>tp=null);
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&!caps.includes('pause'))setPause(1)});
 /* ---------- sound ---------- */
@@ -647,9 +649,9 @@ addEventListener('message',e=>{const d=e.data;if(!d||typeof d!=='object')return;
 if(inM)try{parent.postMessage({type:'nibbles-pad-ready'},'*');
  /* the game sheet: how SQUASHD explains itself in the arcade */
  parent.postMessage({type:'nibbles-sheet',sheet:{about:'Stack falling Nibbles into full lines. Each piece is a real Nibble bent into the shape.',
-  play:['Move and spin each falling Nibble to fill whole rows; full rows clear.','Clear a row with a Nibble\'s head in it for a NOGGIN (+25).','Every noggin fills the Bandit meter; at 25 noggins he drops in next.','Drop the Bandit to BOO the 3x3 around him away; the gap closes up and can clear more lines.','Clear 4 lines at once for a SQUASHD!'],
+  play:['Move and spin each falling Nibble to fill whole rows; full rows clear.','Clear a row with a Nibble\'s head in it for a NOGGIN (+25).','Every noggin fills the Bandit meter; at 25 noggins he drops in next.','When the Bandit is floating where you want him, press A or B to BOO the 3x3 around him away; the gap closes up and can clear more lines.','Clear 4 lines at once for a SQUASHD!'],
   win:'Score as high as you can before the stack reaches the top.',
-  controls:{phone:'pad',move:'Move',a:'Spin',b:'Drop'},needs:['scores','items','saves','haptics']}},'https://www.nibblethis.wtf')}catch(e){}
+  controls:{phone:'pad',move:'Move · Down: faster',a:'Rotate ↻',b:'Rotate ↺'},needs:['scores','items','saves','haptics']}},'https://www.nibblethis.wtf')}catch(e){}
 /* ---------- overlays & boot ---------- */
 function $(id){return document.getElementById(id)}
 /* shrink any stat label or number that doesn't fit its box */
