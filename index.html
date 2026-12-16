@@ -649,7 +649,7 @@ addEventListener('message',e=>{const d=e.data;if(!d||typeof d!=='object')return;
 if(inM)try{parent.postMessage({type:'nibbles-pad-ready'},'*');
  /* the game sheet: how SQUASHD explains itself in the arcade */
  parent.postMessage({type:'nibbles-sheet',sheet:{about:'Stack falling Nibbles into full lines. Each piece is a real Nibble bent into the shape.',
-  play:['Move and spin each falling Nibble to fill whole rows; full rows clear.','Clear a row with a Nibble\'s head in it for a NOGGIN (+25).','Every noggin fills the Bandit meter; at 25 noggins he drops in next.','When the Bandit is floating where you want him, press A or B to BOO the 3x3 around him away; the gap closes up and can clear more lines.','Clear 4 lines at once for a SQUASHD!'],
+  play:['Move and rotate each falling Nibble to fill whole rows; full rows clear. Hold Down to make it fall faster.','Clear a row with a Nibble\'s head in it for a NOGGIN (+25).','Every noggin fills the Bandit meter; when it\'s full he drops in next.','When the Bandit is floating where you want him, press A or B to BOO the 3x3 around him away; the gap closes up and can clear more lines.','Clear 4 lines at once for a SQUASHD!'],
   win:'Score as high as you can before the stack reaches the top.',
   controls:{phone:'pad',move:'Move · Down: faster',a:'Rotate ↻',b:'Rotate ↺'},needs:['scores','items','saves','haptics']}},'https://www.nibblethis.wtf')}catch(e){}
 /* ---------- overlays & boot ---------- */
