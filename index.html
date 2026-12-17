@@ -583,7 +583,7 @@ function onKey(code,down){if(down&&held[code])return;held[code]=down;if(!down)re
  if(over||!started){menuKey(code);return}
  if(code==='Escape'||code==='KeyP'){setPause(!paused);return}if(paused||!cur||clearing)return;
  switch(code){case'ArrowLeft':case'KeyA':move(-1);das=-1;dasT=0;break;case'ArrowRight':case'KeyD':move(1);das=1;dasT=0;break;
-  case'ArrowUp':case'KeyX':case'KeyW':rotate(1);break;case'KeyZ':case'ControlLeft':rotate(-1);break;
+  case'KeyX':rotate(1);break;/* Up does nothing in play (OBTS, Dec 17: too easy to hit by accident) */case'KeyZ':case'ControlLeft':rotate(-1);break;
   case'ArrowDown':case'KeyS':softDrop();break}}
 const KEYS=new Set(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Space']);
 addEventListener('keydown',e=>{if(KEYS.has(e.code))e.preventDefault();if(!e.repeat)onKey(e.code,1)});addEventListener('keyup',e=>onKey(e.code,0));
